@@ -101,13 +101,17 @@ function initCamera() {
 }
 
 function initLights(scene) {
-	// PointLight
-	const _light = new THREE.PointLight(0xffffff, 1, 100);
-	_light.position.set(10, 10, 10);
-	scene.add(_light);
-	// DirectionalLight
-	const _directionalLight = new THREE.DirectionalLight(0xffffff, 1);
-	_directionalLight.position.set(1, 1, 1);
+	// Soft fill light keeps the unlit sides of each model readable.
+	const _fillLight = new THREE.HemisphereLight(0xffffff, 0x202030, 2.4);
+	scene.add(_fillLight);
+
+	// Modern Three.js uses physically correct point-light intensity values.
+	const _pointLight = new THREE.PointLight(0xfff4e8, 450, 100, 2);
+	_pointLight.position.set(10, 20, 20);
+	scene.add(_pointLight);
+
+	const _directionalLight = new THREE.DirectionalLight(0xffffff, 2.8);
+	_directionalLight.position.set(5, 10, 7.5);
 	scene.add(_directionalLight);
 }
 

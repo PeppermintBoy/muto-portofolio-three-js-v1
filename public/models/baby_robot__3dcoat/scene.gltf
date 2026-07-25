@@ -501,28 +501,28 @@
   ],
   "images": [
     {
-      "uri": "textures/glass_baseColor.png"
+      "uri": "textures/glass_baseColor.webp"
     },
     {
-      "uri": "textures/glass_normal.png"
+      "uri": "textures/glass_normal.webp"
     },
     {
-      "uri": "textures/main_mat_baseColor.png"
+      "uri": "textures/main_mat_baseColor.webp"
     },
     {
-      "uri": "textures/main_mat_metallicRoughness.png"
+      "uri": "textures/main_mat_metallicRoughness.webp"
     },
     {
-      "uri": "textures/main_mat_normal.png"
+      "uri": "textures/main_mat_normal.webp"
     },
     {
-      "uri": "textures/main_mat_clearcoat.png"
+      "uri": "textures/main_mat_clearcoat.webp"
     },
     {
-      "uri": "textures/main_mat_clearcoat_roughness.png"
+      "uri": "textures/main_mat_clearcoat_roughness.webp"
     },
     {
-      "uri": "textures/main_mat_clearcoat_normal.png"
+      "uri": "textures/main_mat_clearcoat_normal.webp"
     }
   ],
   "materials": [

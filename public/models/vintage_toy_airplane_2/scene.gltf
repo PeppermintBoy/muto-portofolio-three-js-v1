@@ -1472,13 +1472,13 @@
   ],
   "images": [
     {
-      "uri": "textures/DefaultMaterial_baseColor.jpeg"
+      "uri": "textures/DefaultMaterial_baseColor.webp"
     },
     {
-      "uri": "textures/DefaultMaterial_metallicRoughness.png"
+      "uri": "textures/DefaultMaterial_metallicRoughness.webp"
     },
     {
-      "uri": "textures/DefaultMaterial_normal.png"
+      "uri": "textures/DefaultMaterial_normal.webp"
     }
   ],
   "materials": [

@@ -1,7 +1,5 @@
 import * as THREE from 'three';
-import { VRButton } from 'three/examples/jsm/webxr/VRButton.js';
 import './style.css';
-import gsap from 'gsap';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import { Reflector } from 'three/addons/objects/Reflector.js';
@@ -10,6 +8,10 @@ import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 
 // Variables
 let yoyoMixer;
+let yoyoModel;
+let yoyoRevealProgress = 0;
+const MAX_PIXEL_RATIO = 1.5;
+const MAX_REFLECTION_SIZE = 1024;
 const screenSize = {
 	width: window.innerWidth,
 	height: window.innerHeight,
@@ -23,32 +25,66 @@ function init() {
 	const camera = initCamera();
 	const renderer = initRenderer(canvas);
 	const controls = initControls(camera, canvas);
-	const loadingManager = initLoadingManager(renderer);
+	const loadingManager = initLoadingManager(renderer, () => initYoyo(scene));
 	initLights(scene);
-	initModels(scene, loadingManager);
-	initText(scene);
-	initFloor(scene);
+	initPrimaryModels(scene, loadingManager);
+	initText(scene, loadingManager);
+	const groundMirror = initFloor(scene, renderer);
 	initWebXR(renderer, scene, camera);
-	watchScreenResize(camera, renderer);
+	watchScreenResize(camera, renderer, groundMirror);
 	// showGridHelper(scene); //For development only
 
 	animate(renderer, scene, camera, controls);
 }
 
-function initLoadingManager(renderer) {
-	const _loadingManager = new THREE.LoadingManager(() => {
-		const _loadingScreen = document.getElementById('loading-screen');
-		_loadingScreen.classList.add('fade-out');
-		_loadingScreen.addEventListener('transitionend', event => {
-			//Remove CSS class from loading screen so the screen of the models can be draggable
-			event.target.remove();
+function initLoadingManager(renderer, onSceneReady) {
+	const _loadingScreen = document.getElementById('loading-screen');
+	const _loadingProgress = document.getElementById('loading-progress');
+	const _loadingProgressBar = document.getElementById('loading-progress-bar');
+	const _loadingManager = new THREE.LoadingManager();
+	let highestProgress = 0;
+
+	_loadingManager.onProgress = (_url, loaded, total) => {
+		const progress = Math.max(
+			highestProgress,
+			Math.round((loaded / total) * 100)
+		);
+		highestProgress = progress;
+		_loadingProgress.textContent = `${progress}%`;
+		_loadingProgressBar.style.transform = `scaleX(${progress / 100})`;
+	};
+
+	_loadingManager.onError = url => {
+		console.error(`Error loading asset: ${url}`);
+	};
+
+	_loadingManager.onLoad = () => {
+		_loadingProgress.textContent = '100%';
+		_loadingProgressBar.style.transform = 'scaleX(1)';
+
+		requestAnimationFrame(() => {
+			_loadingScreen.classList.add('fade-out');
+			_loadingScreen.addEventListener(
+				'transitionend',
+				() => _loadingScreen.remove(),
+				{ once: true }
+			);
 		});
 
-		// Create the "Enter VR" button
-		const _enterVRButton = VRButton.createButton(renderer);
-		document.body.appendChild(_enterVRButton);
-	});
+		initVRButton(renderer);
+		setTimeout(onSceneReady, 50);
+	};
+
 	return _loadingManager;
+}
+
+async function initVRButton(renderer) {
+	try {
+		const { VRButton } = await import('three/examples/jsm/webxr/VRButton.js');
+		document.body.appendChild(VRButton.createButton(renderer));
+	} catch (error) {
+		console.error('Error initializing WebXR', error);
+	}
 }
 
 function initScene() {
@@ -77,11 +113,11 @@ function initLights(scene) {
 	scene.add(_directionalLight);
 }
 
-function initModels(scene, loadingManager) {
+function initPrimaryModels(scene, loadingManager) {
 	const _modelLoader = new GLTFLoader(loadingManager);
 	// load aircraft
 	_modelLoader.load(
-		'./models/vintage_toy_airplane_2/scene.gltf',
+		'/models/vintage_toy_airplane_2/scene.gltf',
 		gltf => {
 			gltf.scene.position.set(0, 0, 0);
 			gltf.scene.scale.set(0.02, 0.02, 0.02);
@@ -96,7 +132,7 @@ function initModels(scene, loadingManager) {
 
 	// load robot
 	_modelLoader.load(
-		'./models/baby_robot__3dcoat/scene.gltf',
+		'/models/baby_robot__3dcoat/scene.gltf',
 		gltf => {
 			gltf.scene.position.set(-5, 0, 10);
 			gltf.scene.scale.set(0.05, 0.05, 0.05);
@@ -108,15 +144,19 @@ function initModels(scene, loadingManager) {
 			console.error('Error loading GLTF file', error);
 		}
 	);
+}
 
-	// Load Yoyo
+function initYoyo(scene) {
+	const _modelLoader = new GLTFLoader();
 	_modelLoader.load(
-		'./models//avaturn/yoyo_laydown.glb',
+		'/models/avaturn/yoyo_laydown.glb',
 		glb => {
 			glb.scene.position.set(5, 0, 5);
 			glb.scene.rotateY(0.5);
-			glb.scene.scale.set(10, 10, 10);
+			glb.scene.scale.setScalar(0.001);
 			glb.scene.visible = true;
+			yoyoModel = glb.scene;
+			yoyoRevealProgress = 0;
 			scene.add(glb.scene);
 
 			// Add yoyo's animation
@@ -136,9 +176,9 @@ function initModels(scene, loadingManager) {
 	);
 }
 
-function initText(scene) {
-	const _fontLoader = new FontLoader();
-	_fontLoader.load('../fonts/Oswald_Medium_Regular.json', font => {
+function initText(scene, loadingManager) {
+	const _fontLoader = new FontLoader(loadingManager);
+	_fontLoader.load('/fonts/Oswald_Medium_Regular.json', font => {
 		const _textGeometry = new TextGeometry('Nathan Muto', {
 			font: font, // Specify the font for the text
 			size: 1.2, // Adjust the size of the text
@@ -152,27 +192,49 @@ function initText(scene) {
 	});
 }
 
-function initFloor(scene) {
+function initFloor(scene, renderer) {
 	// Create a reflective floor
 	const _geometry = new THREE.CircleGeometry(40, 64);
 	const _groundMirror = new Reflector(_geometry, {
 		clipBias: 0.003,
-		textureWidth: window.innerWidth * window.devicePixelRatio,
-		textureHeight: window.innerHeight * window.devicePixelRatio,
+		textureWidth: 512,
+		textureHeight: 512,
 		color: 0x889999,
 	});
 	_groundMirror.position.y = -0.1;
 	_groundMirror.rotateX(-Math.PI / 2);
 	_groundMirror.material.envMapIntensity = 1;
+	updateReflectorSize(_groundMirror, renderer);
 	scene.add(_groundMirror);
+	return _groundMirror;
 }
 
 function initRenderer(canvas) {
-	const _renderer = new THREE.WebGLRenderer({ canvas });
+	const _renderer = new THREE.WebGLRenderer({
+		canvas,
+		powerPreference: 'high-performance',
+	});
+	_renderer.setPixelRatio(getPixelRatio());
 	_renderer.setSize(screenSize.width, screenSize.height);
-	_renderer.setPixelRatio(2); // pixels will be higher. Edge of the oject will seem more smoother
 	_renderer.xr.enabled = true;
 	return _renderer;
+}
+
+function getPixelRatio() {
+	return Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+}
+
+function updateReflectorSize(reflector, renderer) {
+	const pixelRatio = renderer.getPixelRatio();
+	const textureWidth = Math.min(
+		MAX_REFLECTION_SIZE,
+		Math.max(512, Math.ceil(screenSize.width * pixelRatio * 0.5))
+	);
+	const textureHeight = Math.min(
+		MAX_REFLECTION_SIZE,
+		Math.max(512, Math.ceil(screenSize.height * pixelRatio * 0.5))
+	);
+	reflector.getRenderTarget().setSize(textureWidth, textureHeight);
 }
 
 function initControls(camera, canvas) {
@@ -186,16 +248,22 @@ function initControls(camera, canvas) {
 	return _controls;
 }
 
-function watchScreenResize(camera, renderer) {
+function watchScreenResize(camera, renderer, groundMirror) {
+	let resizeFrame;
 	window.addEventListener('resize', () => {
-		// Update screenSize
-		screenSize.width = window.innerWidth;
-		screenSize.height = window.innerHeight;
-		// Update Camera
-		camera.aspect = screenSize.width / screenSize.height;
-		camera.updateProjectionMatrix();
-		renderer.setSize(screenSize.width, screenSize.height);
-	});
+		cancelAnimationFrame(resizeFrame);
+		resizeFrame = requestAnimationFrame(() => {
+			// Update screenSize
+			screenSize.width = window.innerWidth;
+			screenSize.height = window.innerHeight;
+			// Update Camera and render targets
+			camera.aspect = screenSize.width / screenSize.height;
+			camera.updateProjectionMatrix();
+			renderer.setPixelRatio(getPixelRatio());
+			renderer.setSize(screenSize.width, screenSize.height);
+			updateReflectorSize(groundMirror, renderer);
+		});
+	}, { passive: true });
 }
 
 function initWebXR(renderer, scene, camera) {
@@ -215,15 +283,20 @@ function initWebXR(renderer, scene, camera) {
 }
 
 function animate(renderer, scene, camera, controls) {
-	const _loop = () => {
+	const clock = new THREE.Clock();
+	renderer.setAnimationLoop(() => {
+		const delta = Math.min(clock.getDelta(), 0.1);
 		controls.update();
 		if (yoyoMixer) {
-			yoyoMixer.update(0.0167); /// Time delta (approximately 60 FPS)
+			yoyoMixer.update(delta);
+		}
+		if (yoyoModel && yoyoRevealProgress < 1) {
+			yoyoRevealProgress = Math.min(1, yoyoRevealProgress + delta / 0.6);
+			const easedProgress = 1 - Math.pow(1 - yoyoRevealProgress, 3);
+			yoyoModel.scale.setScalar(10 * easedProgress);
 		}
 		renderer.render(scene, camera);
-		renderer.setAnimationLoop(_loop);
-	};
-	_loop();
+	});
 }
 
 function showGridHelper(scene) {

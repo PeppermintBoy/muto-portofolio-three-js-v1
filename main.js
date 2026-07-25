@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import './style.css';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
@@ -78,7 +78,7 @@ function initLoadingManager(renderer) {
 
 async function initVRButton(renderer) {
 	try {
-		const { VRButton } = await import('three/examples/jsm/webxr/VRButton.js');
+		const { VRButton } = await import('three/addons/webxr/VRButton.js');
 		document.body.appendChild(VRButton.createButton(renderer));
 	} catch (error) {
 		console.error('Error initializing WebXR', error);
@@ -178,7 +178,7 @@ function initText(scene, loadingManager) {
 		const _textGeometry = new TextGeometry('Nathan Muto', {
 			font: font, // Specify the font for the text
 			size: 1.2, // Adjust the size of the text
-			height: 0.1, // Adjust the thickness of the text
+			depth: 0.1, // Adjust the thickness of the text
 		});
 
 		const _textMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
@@ -279,9 +279,10 @@ function initWebXR(renderer, scene, camera) {
 }
 
 function animate(renderer, scene, camera, controls) {
-	const clock = new THREE.Clock();
+	const timer = new THREE.Timer();
 	renderer.setAnimationLoop(() => {
-		const delta = Math.min(clock.getDelta(), 0.1);
+		timer.update();
+		const delta = Math.min(timer.getDelta(), 0.1);
 		controls.update();
 		if (yoyoMixer) {
 			yoyoMixer.update(delta);

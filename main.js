@@ -8,8 +8,6 @@ import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 
 // Variables
 let yoyoMixer;
-let yoyoModel;
-let yoyoRevealProgress = 0;
 const MAX_PIXEL_RATIO = 1.5;
 const MAX_REFLECTION_SIZE = 1024;
 const screenSize = {
@@ -25,9 +23,10 @@ function init() {
 	const camera = initCamera();
 	const renderer = initRenderer(canvas);
 	const controls = initControls(camera, canvas);
-	const loadingManager = initLoadingManager(renderer, () => initYoyo(scene));
+	const loadingManager = initLoadingManager(renderer);
 	initLights(scene);
 	initPrimaryModels(scene, loadingManager);
+	initYoyo(scene, loadingManager);
 	initText(scene, loadingManager);
 	const groundMirror = initFloor(scene, renderer);
 	initWebXR(renderer, scene, camera);
@@ -37,7 +36,7 @@ function init() {
 	animate(renderer, scene, camera, controls);
 }
 
-function initLoadingManager(renderer, onSceneReady) {
+function initLoadingManager(renderer) {
 	const _loadingScreen = document.getElementById('loading-screen');
 	const _loadingProgress = document.getElementById('loading-progress');
 	const _loadingProgressBar = document.getElementById('loading-progress-bar');
@@ -72,7 +71,6 @@ function initLoadingManager(renderer, onSceneReady) {
 		});
 
 		initVRButton(renderer);
-		setTimeout(onSceneReady, 50);
 	};
 
 	return _loadingManager;
@@ -146,17 +144,15 @@ function initPrimaryModels(scene, loadingManager) {
 	);
 }
 
-function initYoyo(scene) {
-	const _modelLoader = new GLTFLoader();
+function initYoyo(scene, loadingManager) {
+	const _modelLoader = new GLTFLoader(loadingManager);
 	_modelLoader.load(
 		'/models/avaturn/yoyo_laydown.glb',
 		glb => {
 			glb.scene.position.set(5, 0, 5);
 			glb.scene.rotateY(0.5);
-			glb.scene.scale.setScalar(0.001);
+			glb.scene.scale.setScalar(10);
 			glb.scene.visible = true;
-			yoyoModel = glb.scene;
-			yoyoRevealProgress = 0;
 			scene.add(glb.scene);
 
 			// Add yoyo's animation
@@ -289,11 +285,6 @@ function animate(renderer, scene, camera, controls) {
 		controls.update();
 		if (yoyoMixer) {
 			yoyoMixer.update(delta);
-		}
-		if (yoyoModel && yoyoRevealProgress < 1) {
-			yoyoRevealProgress = Math.min(1, yoyoRevealProgress + delta / 0.6);
-			const easedProgress = 1 - Math.pow(1 - yoyoRevealProgress, 3);
-			yoyoModel.scale.setScalar(10 * easedProgress);
 		}
 		renderer.render(scene, camera);
 	});

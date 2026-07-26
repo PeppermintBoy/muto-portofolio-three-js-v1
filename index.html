@@ -1,38 +1,301 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/icons/muto_digital_favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Nathan Muto — full-stack developer creating interactive 3D web experiences." />
-  <meta name="theme-color" content="#000000" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap" rel="stylesheet">
-  <title>Nathan Muto</title>
+  <meta name="description"
+    content="Portfolio of Nathan Muto, a Japan-based engineer building applied AI, WebXR, real-time 3D, simulation, and industrial software systems." />
+  <meta name="theme-color" content="#f4f1ea" />
+  <link rel="canonical" href="https://muto.digital/" />
+  <link rel="icon" type="image/png" href="/icons/muto_digital_favicon.png" />
+  <link rel="apple-touch-icon" href="/icons/muto_digital_favicon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://muto.digital/" />
+  <meta property="og:title" content="Nathan Muto — Spatial Computing & AI Engineer" />
+  <meta property="og:description"
+    content="A Japan-based engineer building applied AI, WebXR, real-time 3D, simulation, and industrial software systems." />
+  <meta property="og:site_name" content="Nathan Muto" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nathan Muto — Spatial Computing & AI Engineer" />
+  <meta name="twitter:description"
+    content="Applied AI, WebXR, real-time 3D, simulation, and industrial software systems." />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Nathan Muto",
+      "url": "https://muto.digital/",
+      "jobTitle": "Spatial Computing & AI Engineer",
+      "homeLocation": {
+        "@type": "Country",
+        "name": "Japan"
+      },
+      "sameAs": [
+        "https://github.com/PeppermintBoy"
+      ],
+      "knowsAbout": [
+        "Applied AI",
+        "WebXR",
+        "Three.js",
+        "Real-time 3D",
+        "Spatial computing",
+        "Aircraft maintenance",
+        "Industrial software"
+      ]
+    }
+  </script>
+
+  <title>Nathan Muto — Spatial Computing & AI Engineer</title>
 </head>
 
 <body>
-  <section id="loading-screen" aria-live="polite" aria-label="Loading 3D scene">
-    <div class="loading-content">
-      <div id="loader" aria-hidden="true"></div>
-      <h1 class="title">読み込み中</h1>
-      <p id="loading-progress">0%</p>
-      <div class="loading-track" aria-hidden="true">
-        <span id="loading-progress-bar"></span>
-      </div>
-    </div>
-  </section>
-  <canvas class="webgl" aria-label="Interactive 3D portfolio scene"></canvas>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- <nav>
-    <a href="">Contact</a>
-    <ul>
-      <li>Fullstack 3D web developer</li>
-    </ul>
-  </nav> -->
-  <!-- <h1 class="title">Nathan Muto</h1> -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="Nathan Muto, home">MUTO</a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="external-link" href="https://github.com/PeppermintBoy" target="_blank"
+          rel="me noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Nathan Muto — Japan</p>
+          <h1 id="hero-title">Spatial Computing <span>&amp; AI Engineer</span></h1>
+          <p class="hero-lead">
+            Building training, simulation, and technical workflow systems for the physical world.
+          </p>
+          <p class="hero-intro">
+            Former aircraft maintenance engineer and full-stack developer working across applied AI,
+            WebXR, real-time 3D, and industrial software.
+          </p>
+
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button button-primary" href="#work">View selected work</a>
+            <a class="button button-secondary" href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <aside class="focus-panel" aria-label="Current engineering focus">
+          <p class="focus-label">Current focus</p>
+          <ul>
+            <li><span>01</span> Applied AI systems</li>
+            <li><span>02</span> Spatial training tools</li>
+            <li><span>03</span> Real-time 3D &amp; WebXR</li>
+            <li><span>04</span> Industrial workflows</li>
+          </ul>
+          <p class="focus-location">Based in Japan</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section work-section" id="work" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="section-index">01 / Selected work</p>
+          <div>
+            <h2 id="work-title">Systems, not demos.</h2>
+            <p>
+              Selected technical work at the intersection of software, spatial interfaces, and
+              physical-world processes.
+            </p>
+          </div>
+        </div>
+
+        <article class="featured-project" aria-labelledby="project-webxr-title">
+          <div class="project-copy">
+            <div class="project-kicker">
+              <p>WebXR · Real-time 3D · Technical exploration</p>
+              <span class="status">Prototype</span>
+            </div>
+
+            <h3 id="project-webxr-title">WebXR Portfolio Scene</h3>
+            <p class="project-problem">
+              Exploring how a focused web stack can deliver a navigable 3D experience across desktop
+              and XR-capable browsers.
+            </p>
+            <p class="project-description">
+              A browser-based scene combining optimized GLTF assets, model animation, reflective
+              surfaces, orbit interaction, responsive rendering, and optional WebXR entry. The current
+              aircraft, robot, and Avaturn models are retained as the working scene.
+            </p>
+
+            <dl class="project-details">
+              <div>
+                <dt>Role</dt>
+                <dd>Design &amp; engineering</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Technical exploration</dd>
+              </div>
+            </dl>
+
+            <ul class="technology-list" aria-label="Technologies used">
+              <li>JavaScript</li>
+              <li>Three.js</li>
+              <li>WebXR</li>
+              <li>Vite</li>
+              <li>GLTF</li>
+            </ul>
+
+            <a class="text-link" href="https://github.com/PeppermintBoy/muto-portofolio-three-js-v1"
+              target="_blank" rel="noopener noreferrer">
+              View source on GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <figure class="project-preview">
+            <div class="scene-viewport" data-scene data-scene-state="idle">
+              <canvas class="webgl" aria-label="Interactive 3D scene with an aircraft, robot, and avatar">
+                Your browser does not support the interactive 3D preview.
+              </canvas>
+
+              <div class="scene-loading" data-loading-screen aria-live="polite">
+                <div class="scene-loading-inner">
+                  <p class="scene-loading-label">Loading 3D study</p>
+                  <p class="scene-loading-status" data-loading-status>
+                    <span data-loading-progress>0%</span>
+                  </p>
+                  <div class="scene-loading-track" aria-hidden="true">
+                    <span data-loading-progress-bar></span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="scene-instruction">Drag to inspect · Scroll to zoom</p>
+            </div>
+            <figcaption>
+              Live WebGL study. Rendering pauses when the scene leaves the viewport.
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section capabilities-section" aria-labelledby="capabilities-title">
+      <div class="shell">
+        <div class="section-heading compact-heading">
+          <p class="section-index">02 / Capabilities</p>
+          <div>
+            <h2 id="capabilities-title">Engineering across software and physical systems.</h2>
+          </div>
+        </div>
+
+        <div class="capabilities-grid">
+          <article>
+            <p class="capability-number">01</p>
+            <h3>Applied AI</h3>
+            <ul>
+              <li>LLM integration</li>
+              <li>Structured outputs</li>
+              <li>AI-assisted workflows</li>
+              <li>Retrieval systems</li>
+            </ul>
+          </article>
+
+          <article>
+            <p class="capability-number">02</p>
+            <h3>Spatial &amp; 3D</h3>
+            <ul>
+              <li>Three.js</li>
+              <li>WebXR</li>
+              <li>Real-time 3D</li>
+              <li>Spatial interaction</li>
+            </ul>
+          </article>
+
+          <article>
+            <p class="capability-number">03</p>
+            <h3>Software engineering</h3>
+            <ul>
+              <li>JavaScript</li>
+              <li>Full-stack systems</li>
+              <li>REST APIs</li>
+              <li>System architecture</li>
+            </ul>
+          </article>
+
+          <article>
+            <p class="capability-number">04</p>
+            <h3>Domain knowledge</h3>
+            <ul>
+              <li>Aircraft maintenance</li>
+              <li>Technical procedures</li>
+              <li>Training workflows</li>
+              <li>Simulation systems</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div>
+          <p class="section-index">03 / About</p>
+          <h2 id="about-title">Built around real constraints.</h2>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            I started my career in aircraft maintenance before moving into software engineering.
+            That background shaped how I approach technology: systems must work under real
+            constraints, not only look convincing in a demonstration.
+          </p>
+          <p>
+            Today I build software across full-stack development, applied AI, WebXR, and spatial
+            computing, with a particular interest in training, maintenance, and other complex
+            physical workflows.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div>
+          <p class="section-index light-index">04 / Contact</p>
+          <h2 id="contact-title">Let’s build something that has to work.</h2>
+        </div>
+
+        <div class="contact-copy">
+          <p>
+            I am interested in engineering roles, technical collaborations, and projects involving
+            AI, spatial computing, simulation, or industrial software.
+          </p>
+          <div class="contact-links">
+            <a href="https://github.com/PeppermintBoy" target="_blank" rel="me noopener noreferrer">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <span>Japan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© 2026 Nathan Muto</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 
   <script type="module" src="/main.js"></script>
 </body>

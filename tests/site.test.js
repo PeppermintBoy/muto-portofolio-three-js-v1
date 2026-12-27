@@ -22,10 +22,57 @@ test('every route builds a standalone page with a canonical URL in the sitemap',
 		assert.equal(page.match(/<h1\b/g)?.length, 1, path);
 		assert.ok(page.includes(`<link rel="canonical" href="${origin}${path}">`), path);
 		assert.match(page, /<meta name="description" content="[^"]+">/);
-		assert.doesNotMatch(page, /<!-- list:/);
+		assert.doesNotMatch(page, /<!-- (?:list|art):/);
 		const title = page.match(/<title>([^<]+)<\/title>/)?.[1];
 		assert.ok(title && !titles.has(title), path);
 		titles.add(title);
+	}
+});
+
+test('each English route has a reciprocal Japanese page and English remains the default', () => {
+	const english = routes.filter(path => !path.startsWith('/ja/'));
+	assert.equal(routes.length, english.length * 2);
+	for (const path of english) {
+		const ja = '/ja' + path;
+		for (const [route, lang, brand, target, label] of [
+			[path, 'en', 'Muto Digital', ja, '日本語'],
+			[ja, 'ja', 'ムトウデジタル', path, 'English'],
+		]) {
+			const page = html[route];
+			assert.ok(page?.includes(`<html lang="${lang}">`), route);
+			assert.ok(page.includes(`<meta property="og:site_name" content="${brand}">`), route);
+			assert.ok(page.match(/<title>([^<]+)<\/title>/)[1].includes(brand), route);
+			assert.ok(page.includes(`© ${brand}`), route);
+			for (const [code, url] of [['en', path], ['ja', ja], ['x-default', path]]) {
+				assert.ok(page.includes(`<link rel="alternate" hreflang="${code}" href="${origin}${url}">`), route);
+			}
+			const switches = page.match(/<a class="language"[^>]*>[\s\S]*?<\/a>/g);
+			assert.equal(switches?.length, 2, route);
+			for (const link of switches) {
+				assert.ok(link.includes(`href="${target}"`) && link.endsWith(label + '</a>'), route);
+			}
+			const links = page.matchAll(/<a\s+([^>]*?)href="(\/[^"]*)"/g);
+			for (const [, attrs, href] of links) {
+				if (attrs.includes('class="language"')) continue;
+				assert.equal(href.startsWith('/ja/'), lang === 'ja', `${route} → ${href}`);
+			}
+		}
+	}
+});
+
+test('translations retain the same links, assets, actions and section IDs', () => {
+	function references(page) {
+		const body = page.slice(page.indexOf('<body'));
+		const refs = body.matchAll(/\b(id|href|src|srcset|data-photo|data-model|data-portrait|data-turn|data-angle|data-pose|data-zoom)="([^"]+)"/g);
+		return Array.from(refs, ([, key, value]) => key + '=' + value.replace(/^\/ja\//, '/')).sort();
+	}
+	for (const path of routes.filter(route => route.startsWith('/ja/'))) {
+		const ja = html[path];
+		const en = html[path.slice(3)];
+		assert.deepEqual(references(ja), references(en), path);
+		for (const [, label] of ja.matchAll(/\b(?:alt|data-alt|data-description|data-unavailable|data-loading|aria-label)="([^"]+)"/g)) {
+			assert.match(label, /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u, path + ' ' + label);
+		}
 	}
 });
 

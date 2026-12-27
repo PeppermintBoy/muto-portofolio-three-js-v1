@@ -1,0 +1,27 @@
+<article>
+	<header class="showpiece">
+		<div class="story">
+			<p class="label">3Dキャラクタービューア &nbsp; / &nbsp; 試作</p>
+			<h1>指先で<br><em>ぐるりと一周。</em></h1>
+			<p>タッチ、マウス、キーボードに対応した360°ビューアを開発しました。横にスワイプするとキャラクターが回転し、縦にスワイプするとページをスクロールできます。</p>
+			<div class="turn-controls" hidden>
+				<button data-turn="-1" aria-label="キャラクターを左に回転">←</button>
+				<button data-reset>最初の向きに戻す</button>
+				<button data-turn="1" aria-label="キャラクターを右に回転">→</button>
+			</div>
+		</div>
+		<div class="show-art portrait" data-portrait="/models/avaturn/yoyo_laydown.glb" role="group" aria-label="キャラクターの回転。横にドラッグするか、左右の矢印キーで操作できます。">
+			<img src="/art/clay.webp" draggable="false" alt="Avaturnで作成したキャラクターの粘土風の画像">
+			<canvas hidden aria-label="回転できるAvaturnのキャラクター"></canvas>
+			<p class="label" role="status" data-loading="3Dを読み込み中…" data-unavailable="3Dを表示できないため、静止画を表示しています。"></p>
+		</div>
+	</header>
+	<section class="notes">
+		<h2>縦はスクロール。<br><em>横は回転。</em></h2>
+		<div>
+			<p>もとの試作では、53本のボーンを持つキャラクターに装備を着けて見比べられます。横方向の動きだけを回転に使い、縦方向のスクロールはブラウザに任せました。</p>
+			<p>ここでは、Avaturnで作成した自分のアバターで操作を試せます。WebGLが使えない端末では静止画を表示します。</p>
+			<p class="tools">React · TypeScript · React Three Fiber · Blender</p>
+		</div>
+	</section>
+</article>

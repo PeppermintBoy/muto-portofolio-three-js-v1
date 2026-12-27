@@ -9,11 +9,7 @@ export function setupAircraft(figure) {
 	const tip = surface.querySelector('.flight-tip');
 	const presets = figure.querySelectorAll('[data-angle]');
 	const turns = figure.querySelectorAll('[data-turn]');
-	const views = {
-		signature: poster.alt,
-		profile: 'A vintage copper biplane in side view.',
-		plan: 'A vintage copper biplane from directly above.',
-	};
+	const views = Object.fromEntries([...presets].map(({ dataset }) => [dataset.angle, dataset.alt ?? poster.alt]));
 	let view = 'signature';
 	// A preset uses the poster. A drag through zero stays in 3D.
 	let rotation = null;
@@ -58,7 +54,7 @@ export function setupAircraft(figure) {
 		surface.removeAttribute('tabindex');
 		surface.removeAttribute('aria-describedby');
 		for (const button of turns) button.hidden = true;
-		tip.textContent = '3D unavailable · Use the three views';
+		tip.textContent = tip.dataset.unavailable;
 	}
 
 	// Fetch geometry and renderer together, only on the first actual turn.
@@ -82,7 +78,7 @@ export function setupAircraft(figure) {
 		if (rotation === null) {
 			rotation = 0;
 			for (const button of presets) button.setAttribute('aria-pressed', 'false');
-			tip.textContent = draw ? '' : 'Loading 3D…';
+			tip.textContent = draw ? '' : tip.dataset.loading;
 		}
 		rotation += delta;
 		const revolution = Math.PI * 2;
@@ -94,6 +90,6 @@ export function setupAircraft(figure) {
 	const unbind = bindTurntable(surface, turns, turn, () => select('signature'));
 	for (const button of presets) button.addEventListener('click', () => select(button.dataset.angle));
 	surface.tabIndex = 0;
-	tip.textContent = '↔ Drag to rotate';
+	tip.textContent = tip.dataset.hint;
 	figure.querySelector('.angles').hidden = false;
 }

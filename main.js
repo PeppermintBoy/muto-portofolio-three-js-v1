@@ -1,10 +1,18 @@
 import { setupAircraft } from './aircraft.js';
 import { bindTurntable, fetchModel, oncePerFrame } from './turntable.js';
 
-// Preserve bookmarks to the sections moved out of the original one-page site.
-if (location.pathname === '/' && ['#about', '#skills', '#contact'].includes(location.hash)) {
-	location.replace('/' + location.hash.slice(1) + '/');
+// Preserve old bookmarks and link to the same section in the other language.
+if (['/', '/ja/'].includes(location.pathname) && ['#about', '#skills', '#contact'].includes(location.hash)) {
+	location.replace(location.pathname + location.hash.slice(1) + '/');
 }
+function syncLanguageLinks() {
+	const hash = document.getElementById(location.hash.slice(1)) ? location.hash : '';
+	for (const link of document.querySelectorAll('a.language')) {
+		if (link.hash !== hash) link.hash = hash;
+	}
+}
+syncLanguageLinks();
+window.addEventListener('hashchange', syncLanguageLinks);
 
 const clock = document.querySelector('[data-japan-time]');
 if (clock) {
@@ -45,11 +53,9 @@ if (kit) {
 
 const hand = document.querySelector('.gesture');
 if (hand) {
-	enablePicker(hand.querySelector('.angles'), ({ pose }) => {
+	enablePicker(hand.querySelector('.angles'), ({ pose, description }) => {
 		hand.dataset.palm = pose;
-		hand.querySelector('svg').setAttribute('aria-label', pose === 'up'
-			? 'Palm up, with a menu above the hand.'
-			: 'Palm down, with the menu hidden.');
+		hand.querySelector('svg').setAttribute('aria-label', description);
 	});
 }
 
@@ -68,13 +74,14 @@ function loadWhenNear(element, load) {
 
 const scene = document.querySelector('[data-scene]');
 if (scene) {
-	scene.querySelector('[data-status]').textContent = 'Loading 3D scene…';
+	const status = scene.querySelector('[data-status]');
+	status.textContent = status.dataset.loading;
 	loadWhenNear(scene, async () => {
 		try {
 			const { initSceneExperience } = await import('./scene.js');
 			await initSceneExperience(scene);
 		} catch (error) {
-			scene.querySelector('[data-status]').textContent = 'The 3D scene is unavailable. Please check your connection and WebGL support.';
+			status.textContent = status.dataset.unavailable;
 			document.querySelector('#scene-help').hidden = true;
 			console.error('Unable to open the WebXR scene', error);
 		}
@@ -112,7 +119,7 @@ if (portrait) {
 		portrait.removeAttribute('tabindex');
 		controls.hidden = canvas.hidden = true;
 		poster.hidden = false;
-		status.textContent = 'Still view · 3D unavailable';
+		status.textContent = status.dataset.unavailable;
 	}
 	// Keep early swipes and taps while the first frame is being prepared.
 	portrait.tabIndex = 0;
@@ -123,7 +130,7 @@ if (portrait) {
 		schedule();
 	}, reset);
 	loadWhenNear(portrait, async () => {
-		status.textContent = 'Loading 3D…';
+		status.textContent = status.dataset.loading;
 		try {
 			const [{ createPortrait }, data] = await Promise.all([
 				import('./portrait.js'),

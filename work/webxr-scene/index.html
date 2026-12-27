@@ -24,7 +24,7 @@
 					<source media="(max-width: 480px)" srcset="/art/banked-mobile.webp">
 					<img src="/art/banked.webp" loading="lazy" fetchpriority="low" alt="Vintage biplane">
 				</picture>
-				<p data-status>Enable JavaScript to explore the scene.</p>
+				<p data-status data-loading="Loading 3D scene…" data-unavailable="The 3D scene is unavailable. Please check your connection and WebGL support.">Enable JavaScript to explore the scene.</p>
 			</div>
 		</div>
 		<figcaption id="scene-help">
@@ -35,7 +35,7 @@
 				<button data-turn="-1" aria-label="Turn left">←</button>
 				<button data-turn="1" aria-label="Turn right">→</button>
 				<button data-reset>Reset</button>
-				<button data-motion>Pause</button>
+				<button data-motion data-play="Play" data-pause="Pause">Pause</button>
 			</div>
 		</figcaption>
 	</figure>

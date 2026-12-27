@@ -2,8 +2,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { modelLoader } from './model-loader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
-import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 
 export async function initSceneExperience(container) {
 	const viewport = container.querySelector('[data-viewport]');
@@ -71,7 +69,7 @@ export async function initSceneExperience(container) {
 	let paused = motion.matches;
 	const setPaused = value => {
 		paused = value;
-		motionButton.textContent = paused ? 'Play' : 'Pause';
+		motionButton.textContent = paused ? motionButton.dataset.play : motionButton.dataset.pause;
 		controls.enableDamping = !motion.matches;
 	};
 	setPaused(paused);
@@ -116,14 +114,13 @@ export async function initSceneExperience(container) {
 async function addModels(scene, status) {
 	const manager = new THREE.LoadingManager();
 	manager.onProgress = (_, loaded, total) => {
-		status.textContent = `Loading 3D scene… ${loaded} / ${total}`;
+		status.textContent = `${status.dataset.loading} ${loaded} / ${total}`;
 	};
 	const loader = modelLoader(manager);
-	const [plane, robot, avatar, font] = await Promise.all([
+	const [plane, robot, avatar] = await Promise.all([
 		loader.loadAsync('/models/vintage_toy_airplane_2/scene.gltf'),
 		loader.loadAsync('/models/baby_robot__3dcoat/scene.gltf'),
 		loader.loadAsync('/models/avaturn/yoyo_laydown.glb'),
-		new FontLoader(manager).loadAsync('/fonts/Oswald_Medium_Regular.json'),
 	]);
 
 	plane.scene.scale.setScalar(0.02);
@@ -136,13 +133,27 @@ async function addModels(scene, status) {
 	for (const clip of avatar.animations) mixer.clipAction(clip).play();
 	mixer.update(0);
 
-	const label = new THREE.Mesh(
-		new TextGeometry('Nathan Muto', { font, size: 1.2, depth: 0.1 }),
-		new THREE.MeshBasicMaterial({ color: 0xffffff })
-	);
-	label.position.set(8, 0, 6);
-	scene.add(plane.scene, robot.scene, avatar.scene, label);
+	scene.add(plane.scene, robot.scene, avatar.scene, brandLabel());
 	return mixer;
+}
+
+// Draw the localized wordmark once using the system's Latin or Japanese glyphs.
+function brandLabel() {
+	const canvas = document.createElement('canvas');
+	canvas.width = 1024;
+	canvas.height = 192;
+	const ctx = canvas.getContext('2d');
+	ctx.font = 'bold 136px sans-serif';
+	ctx.textBaseline = 'middle';
+	ctx.textAlign = 'center';
+	ctx.fillStyle = 'white';
+	ctx.fillText(document.querySelector('.brand span').textContent, 512, 96, 1000);
+	const label = new THREE.Mesh(
+		new THREE.PlaneGeometry(10, 1.875),
+		new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, side: THREE.DoubleSide })
+	);
+	label.position.set(13, .9, 6);
+	return label;
 }
 
 async function enableVR(renderer, viewport, scene, camera, controls, resize) {
@@ -164,7 +175,21 @@ async function enableVR(renderer, viewport, scene, camera, controls, resize) {
 			controls.reset();
 			resize();
 		});
-		viewport.append(VRButton.createButton(renderer));
+		const button = VRButton.createButton(renderer);
+		if (document.documentElement.lang === 'ja') {
+			// Three updates this button asynchronously when a headset session changes.
+			const labels = {
+				'ENTER VR': 'VRを開始', 'EXIT VR': 'VRを終了',
+				'VR NOT SUPPORTED': 'VR非対応', 'VR NOT ALLOWED': 'VRが許可されていません',
+			};
+			const translate = () => {
+				const label = labels[button.textContent];
+				if (label) button.textContent = label;
+			};
+			new MutationObserver(translate).observe(button, { childList: true });
+			translate();
+		}
+		viewport.append(button);
 	} catch (error) {
 		console.warn('Immersive VR is unavailable', error);
 	}

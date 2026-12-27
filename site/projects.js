@@ -1,7 +1,15 @@
-// Listed in logbook order. Years refer to the work shown, not incorporation dates.
+import { localizedPath } from './languages.js';
+
+// Listed in logbook order. Years refer to the work shown.
 export const projects = [
 	{
 		slug: 'mute-motion',
+		ja: {
+			name: 'Mute Motion',
+			category: 'スノーボード練習用品',
+			summary: '自宅用のスノーボード練習セット。',
+			description: '雪がなくても自宅で練習できるように立ち上げたスノーボードブランド。練習用ボードや、日本向けのオンラインストアを紹介します。',
+		},
 		theme: '#f7f5f1',
 		cover: 'mute-motion.webp',
 		mark: 'mountains.svg',
@@ -14,6 +22,12 @@ export const projects = [
 	},
 	{
 		slug: 'bokuranoyakiimo',
+		ja: {
+			name: 'ぼくらのやきいも',
+			category: '飲食・小売',
+			summary: '千葉・佐倉のドライブスルー式壺焼き芋店。',
+			description: '千葉県佐倉市で開いた焼き芋店。壺でじっくり焼き上げたさつまいもを、ドライブスルーでお渡ししました。',
+		},
 		theme: '#8f292a',
 		cover: 'kiln.webp',
 		mark: 'sweet-potato.svg',
@@ -26,6 +40,13 @@ export const projects = [
 	},
 	{
 		slug: 'carmind',
+		ja: {
+			name: 'CarMind',
+			category: '新規事業',
+			year: '未定',
+			summary: '3つ目の事業。詳細は後日公開。',
+			description: '3つ目の事業として立ち上げたCarMind。事業内容と公開時期は、準備が整い次第お知らせします。',
+		},
 		theme: '#f5f6f8',
 		cover: 'carmind.webp',
 		mark: 'carmind.svg',
@@ -38,6 +59,12 @@ export const projects = [
 	},
 	{
 		slug: 'xr-cockpit',
+		ja: {
+			name: 'XRコックピット',
+			category: '航空訓練',
+			summary: '手のひらを上に向けてメニューを表示。',
+			description: '手の向きを認識し、手のひらの上に操作メニューを表示する航空訓練用のXRコックピットを試作しました。',
+		},
 		cover: 'fan.webp',
 		name: 'XR cockpit',
 		category: 'Aircraft training',
@@ -48,6 +75,12 @@ export const projects = [
 	},
 	{
 		slug: 'webxr-scene',
+		ja: {
+			name: 'WebXRシーン',
+			category: '3D描画の高速化',
+			summary: 'テクスチャを69.0 MBから2.3 MBに削減。',
+			description: '飛行機とロボットのテクスチャ11点を合計69.0 MBから2.3 MBに軽量化。Three.jsで制作した3Dシーンをブラウザで操作できます。',
+		},
 		cover: 'blue.webp',
 		name: 'WebXR scene',
 		category: 'Rendering performance',
@@ -58,6 +91,12 @@ export const projects = [
 	},
 	{
 		slug: 'character-viewer',
+		ja: {
+			name: '3Dキャラクタービューア',
+			category: 'リアルタイム3D',
+			summary: '指やキーでモデルを360°回転。',
+			description: '横にスワイプしてキャラクターを回転させ、縦にスワイプしてページをスクロール。マウスやキーボードでも操作できます。',
+		},
 		cover: 'clay.webp',
 		name: '3D character viewer',
 		category: 'Real-time 3D',
@@ -68,6 +107,11 @@ export const projects = [
 	},
 	{
 		slug: 'company-site',
+		ja: {
+			name: '企業サイト制作',
+			category: 'Web開発',
+			description: '土地の賃貸と建設機械の売買を手がける企業のために、3区画の貸地を紹介する日本語サイトをAstroとTypeScriptで制作しました。',
+		},
 		name: 'Japanese company site',
 		category: 'Web development',
 		year: '2026',
@@ -75,4 +119,4 @@ export const projects = [
 	},
 ];
 
-export const projectPath = project => '/work/' + project.slug + '/';
+export const projectPath = (project, lang = 'en') => localizedPath('/work/' + project.slug + '/', lang);

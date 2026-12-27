@@ -1,0 +1,42 @@
+<article>
+	<header class="showpiece">
+		<div class="story">
+			<p class="label">WebXRシーン &nbsp; / &nbsp; 試作</p>
+			<h1 class="metric">69.0 MBから<br><em>2.3 MBへ。</em></h1>
+			<p>ブラウザで操作できる3Dシーンを軽量化するため、飛行機とロボットに使うテクスチャ11点の合計容量を96.6%削減しました。</p>
+			<a class="button down" href="#scene">3Dで試す</a>
+		</div>
+		<div class="show-art"><img class="robot" src="/art/blue.webp" alt="3Dシーンに登場する青いロボット"></div>
+	</header>
+	<section class="notes" id="scene">
+		<h2>最初の読み込みを<br><em>軽くする。</em></h2>
+		<div>
+			<p>編集用の元画像は高解像度のまま残し、配信用にはWebPを使いました。3Dシーンが画面に近づいたときに読み込みを始め、画面の外に出たら描画を止めます。対応するヘッドセットではVRでも体験できます。</p>
+			<a class="out" href="https://github.com/PeppermintBoy/muto-portofolio-three-js-v1/commit/9ccb9e6d734f2d62a09d7c0005f5a2a111b29cbd" target="_blank" rel="noopener noreferrer">GitHubで変更内容を見る</a>
+			<p class="tools">Three.js · JavaScript · glTF · WebP · WebXR</p>
+		</div>
+	</section>
+	<figure class="scene" data-scene>
+		<div class="viewport" data-viewport>
+			<canvas class="webgl" aria-label="飛行機、ロボット、動くアバターが登場する3Dシーン" aria-describedby="scene-help"></canvas>
+			<div class="loading" role="status">
+				<picture>
+					<source media="(max-width: 480px)" srcset="/art/banked-mobile.webp">
+					<img src="/art/banked.webp" loading="lazy" fetchpriority="low" alt="レトロな複葉機">
+				</picture>
+				<p data-status data-loading="3Dシーンを読み込み中…" data-unavailable="3Dシーンを表示できません。通信環境とWebGLの対応状況をご確認ください。">3Dシーンを操作するにはJavaScriptを有効にしてください。</p>
+			</div>
+		</div>
+		<figcaption id="scene-help">
+			<span>横にドラッグして回転。2本指で拡大・縮小。</span>
+			<div class="scene-controls" hidden>
+				<button data-zoom="in" aria-label="拡大">+</button>
+				<button data-zoom="out" aria-label="縮小">−</button>
+				<button data-turn="-1" aria-label="左に回転">←</button>
+				<button data-turn="1" aria-label="右に回転">→</button>
+				<button data-reset>リセット</button>
+				<button data-motion data-play="再生" data-pause="一時停止">一時停止</button>
+			</div>
+		</figcaption>
+	</figure>
+</article>

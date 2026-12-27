@@ -1,4 +1,4 @@
-# Nathan Muto — portfolio
+# Muto Digital · ムトウデジタル
 
 A static multi-page site built with Vite and Three.js. The production output in
 `dist/` uses directory indexes and root-relative URLs for `https://muto.digital/`.
@@ -21,6 +21,16 @@ same files without running tests.
 
 ## Editing the site
 
+English is the default at `/`. Each page has a Japanese counterpart at
+`/ja/` followed by the same path. The language links in the header and footer
+connect equivalent pages and preserve section anchors. Each version is
+rendered at build time and works without a language cookie or redirect.
+
+Edit shared language labels and page metadata in `site/languages.js`, and
+project summaries in `site/projects.js`. Each page's translated body lives in
+the corresponding `ja/` directory. The two editions share the inline SVGs
+in `site/art.js`. The Japanese edition also loads `ja.css` for typography.
+
 - **Signature** is the homepage in `index.html`. Its three aircraft presets use
   WebP renders in `public/art/`. The first turn loads the interactive model.
 - **Logbook** covers `work/`, `skills/` and `about/`. Edit `site/projects.js` to
@@ -35,8 +45,9 @@ same files without running tests.
 Each HTML file contains the page's main content. The Vite plugin in
 `vite.config.js` applies `site/layout.js` in development and at build time.
 It also generates the sitemap, shared navigation, metadata and project lists.
-To add a project, add a record to `site/projects.js` and create its matching
-`work/<slug>/index.html`. Shared styles live in `style.css` and the dark
+To add a project, include both languages in its `site/projects.js` record and
+create `work/<slug>/index.html` and `ja/work/<slug>/index.html`.
+Shared styles live in `style.css` and the dark
 project styles in `project.css`.
 
 ## Interactive work and assets

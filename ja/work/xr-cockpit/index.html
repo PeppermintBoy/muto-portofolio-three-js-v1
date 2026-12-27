@@ -1,0 +1,30 @@
+<article>
+	<header class="showpiece">
+		<div class="story">
+			<p class="label">XRコックピット &nbsp; / &nbsp; 試作</p>
+			<h1>手のひらで<br><em>操る。</em></h1>
+			<p>手のひらを上に向けると操作メニューが現れる、航空訓練用のXRコックピットを試作しました。</p>
+			<a class="button down" href="#gesture">手の動きを試す</a>
+		</div>
+		<picture class="show-art">
+			<source media="(max-width: 480px)" srcset="/art/fan-mobile.webp">
+			<img class="fan" src="/art/fan.webp" alt="航空機のエンジンファンを描いたイラスト">
+		</picture>
+	</header>
+	<section class="notes study" id="gesture">
+		<div>
+			<h2>手の向きで<br><em>メニューを表示。</em></h2>
+			<p>747-100の機体とコックピットを3Dで再現し、手の動きを追跡する仕組みを組み込みました。操縦席を見回しているときも、コントローラーを手に取らずにメニューを呼び出せます。</p>
+			<p class="tools">Three.js · TypeScript · WebXR · Vite</p>
+		</div>
+		<figure class="gesture" data-palm="up">
+			<svg viewBox="0 0 330 300" role="img" aria-label="手のひらを上に向けるとメニューが現れる仕組みを示す図"><!-- art:hand --></svg>
+			<figcaption class="angles" hidden>
+				<div role="group" aria-label="手の向き">
+					<button data-pose="down" data-description="手のひらを下に向け、メニューを閉じた状態" aria-pressed="false">手のひらを下に</button>
+					<button data-pose="up" data-description="手のひらを上に向け、メニューを表示した状態" aria-pressed="true">手のひらを上に</button>
+				</div>
+			</figcaption>
+		</figure>
+	</section>
+</article>

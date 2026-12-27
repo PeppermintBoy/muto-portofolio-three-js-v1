@@ -1,0 +1,43 @@
+<section class="intro" aria-labelledby="name">
+	<div class="intro-text">
+		<p class="label">フリーランスのXR・AIエンジニア</p>
+		<h1 id="name">ムトウ<br>デジタル<span>.</span></h1>
+		<p class="bio">航空機の整備から、訓練用ソフトの開発へ。これまでに<a href="#ventures">3つの事業</a>を立ち上げました。</p>
+	</div>
+	<figure class="aircraft" aria-label="WebXRシーンに登場する飛行機">
+		<div class="flight" id="airplane" role="group" aria-label="飛行機の回転" aria-describedby="flight-help" data-model="/models/aircraft.glb">
+			<svg class="dial" viewBox="-210 -210 420 420" aria-hidden="true" fill="none" stroke="currentColor"><!-- art:dial --></svg>
+			<picture>
+				<source media="(max-width: 480px)" srcset="/art/signature-mobile.webp">
+				<img src="/art/signature.webp" fetchpriority="high" draggable="false" alt="斜め上から見た銅色のレトロな複葉機">
+			</picture>
+			<canvas hidden aria-label="回転できる銅色の複葉機"></canvas>
+			<span class="flight-tip" role="status" data-hint="↔ 横にドラッグ" data-loading="3Dを読み込み中…" data-unavailable="3Dを表示できません。下の3つの角度から選べます。"></span>
+		</div>
+		<figcaption class="angles" hidden>
+			<span class="sr-only" id="flight-help">横にドラッグするか、左右の矢印キーで回転できます。Homeキーで最初の角度に戻ります。</span>
+			<button class="air-turn" data-turn="-1" aria-label="飛行機を左に回転">←</button>
+			<div role="group" aria-label="飛行機を見る角度">
+				<button data-angle="signature" aria-controls="airplane" aria-pressed="true">斜め</button>
+				<button data-angle="profile" data-alt="横から見た銅色の複葉機" aria-controls="airplane" aria-pressed="false">横</button>
+				<button data-angle="plan" data-alt="真上から見た銅色の複葉機" aria-controls="airplane" aria-pressed="false">真上</button>
+			</div>
+			<button class="air-turn" data-turn="1" aria-label="飛行機を右に回転">→</button>
+		</figcaption>
+	</figure>
+</section>
+
+<section id="work" class="selection" aria-labelledby="work-title">
+	<div class="selection-title">
+		<h2 id="work-title">主な開発実績</h2>
+		<a class="forward" href="/ja/work/">すべての実績</a>
+	</div>
+	<!-- list:selected -->
+</section>
+<section id="ventures" class="selection" aria-labelledby="ventures-title">
+	<div class="selection-title">
+		<h2 id="ventures-title">立ち上げた事業</h2>
+		<a class="forward" href="/ja/about/">これまでの歩み</a>
+	</div>
+	<!-- list:ventures -->
+</section>

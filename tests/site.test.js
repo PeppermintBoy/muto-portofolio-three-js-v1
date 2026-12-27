@@ -166,6 +166,32 @@ test('the logbook, homepage selections and circular project navigation agree', (
 	}
 });
 
+test('both editions show the same qualifications and work periods with a separate inventory study', () => {
+	const periods = prefix => Array.from(html[prefix + '/about/'].matchAll(/<time datetime="([\d-]+)">/g), m => m[1]);
+	assert.deepEqual(periods(''), periods('/ja'));
+	const dates = periods('');
+	assert.ok(dates.length >= 10 && dates.length % 2 === 0);
+	for (let i = 0; i < dates.length; i += 2) {
+		assert.ok(dates[i] <= dates[i + 1]);
+		if (i) assert.ok(dates[i] < dates[i - 2]);
+	}
+	for (const prefix of ['', '/ja']) {
+		const skills = html[prefix + '/skills/'];
+		const credentials = skills.match(/<section [^>]*id="qualifications"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+		assert.match(credentials, /FAA A&amp;P/);
+		assert.match(credentials, /TOEIC 920/);
+		const study = prefix + '/work/vehicle-inventory/';
+		for (const path of ['/', '/skills/', '/about/', '/work/']) {
+			assert.ok(html[prefix + path].includes('href="' + study + '"'), prefix + path);
+		}
+		assert.match(html[study], /OCR/);
+		assert.doesNotMatch(html[prefix + '/work/carmind/'].match(/<article>[\s\S]*?<\/article>/)[0], /OCR|車検証/);
+	}
+	for (const [path, page] of Object.entries(html)) {
+		assert.doesNotMatch(page, /docs\.google\.com\/spreadsheets|スキルシート/, path);
+	}
+});
+
 test('the founder pages link to the public businesses and keep CarMind TBA', () => {
 	const food = html['/work/bokuranoyakiimo/'];
 	const snow = html['/work/mute-motion/'];

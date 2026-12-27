@@ -1,0 +1,21 @@
+<article>
+	<header class="showpiece">
+		<div class="story">
+			<p class="label">Vehicle inventory &nbsp; / &nbsp; 2025</p>
+			<h1>From paper<br><em>to inventory.</em></h1>
+			<p>I built a tool that reads vehicle inspection certificates and fills in a used car dealer’s inventory form. Staff rarely had to type in the details.</p>
+			<a class="button down" href="#import">How it works</a>
+		</div>
+		<div class="show-art">
+			<img src="/art/vehicle.svg" alt="A scan line crosses a vehicle document illustrated with a car in profile.">
+		</div>
+	</header>
+	<section class="notes" id="import">
+		<h2>Getting the<br><em>details right.</em></h2>
+		<div>
+			<p>I used OpenAI’s vision API to read the text on each certificate. In TypeScript, I matched the data types of the results to the fields in the form. That helped prevent errors and saved staff time on corrections.</p>
+			<p>Another developer and I shared the work from design through testing and rollout. We used Supabase for sign-in and data storage, and Cloudinary for vehicle photos.</p>
+			<p class="tools">Vue.js · TypeScript · OCR · Supabase · Cloudinary · Netlify</p>
+		</div>
+	</section>
+</article>

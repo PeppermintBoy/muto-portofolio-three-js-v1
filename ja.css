@@ -12,7 +12,7 @@
 .label, .tools { letter-spacing: .035em; }
 h1, h2, .entry strong, .expertise summary { line-height: 1.27; letter-spacing: -.025em; }
 em { font-style: normal; }
-.bio, .profile p, .credits p, .story > p:not(.label), .notes p:not(.tools), .expertise p {
+.bio, .profile p, .history p, .credits p, .story > p:not(.label), .notes p:not(.tools), .expertise p {
 	line-height: 1.85;
 	letter-spacing: .01em;
 }
@@ -25,12 +25,14 @@ em { font-style: normal; }
 }
 .intro h1 span { margin-left: .045em; }
 .bio { font-size: clamp(.97rem, 1.82cqw, 1.29rem); max-width: 36cqw; }
-.bio a { white-space: nowrap; }
+.bio a, .profile p a { white-space: nowrap; }
+.bio, .entry-note { text-wrap: balance; }
 .entry-note { line-height: 1.6; }
 .entry strong { font-size: .94em; }
 .signature { font-size: 10.35cqw; line-height: 1.08; letter-spacing: -.06em; }
 .signature + p { font-size: clamp(.98rem, 1.7cqw, 1.25rem); letter-spacing: 0; line-height: 1.75; }
-.logbook .entry strong, .expertise summary { font-size: clamp(1.12rem, 2.55cqw, 1.8rem); line-height: 1.45; }
+.logbook .entry strong, .expertise summary, .history h3 { font-size: clamp(1.12rem, 2.55cqw, 1.8rem); line-height: 1.45; }
+.qualifications strong { line-height: 1.32; letter-spacing: -.02em; }
 .profile h1, .credits h1 { line-height: 1.35; }
 .profile p, .credits p, .notes p:not(.tools), .story > p:not(.label) { font-size: clamp(1rem, 1.68cqw, 1.22rem); }
 .turbine em { font-style: normal; font-size: 1em; line-height: inherit; }
@@ -56,7 +58,7 @@ em { font-style: normal; }
 	.signature { font-size: 16.4cqw; line-height: 1.05; }
 	.signature em { display: block; }
 	.signature + p { font-size: clamp(.8rem, 3.75cqw, 1.05rem); }
-	.logbook .entry strong, .expertise summary { font-size: clamp(1.03rem, 4.88cqw, 1.42rem); }
+	.logbook .entry strong, .expertise summary, .history h3 { font-size: clamp(1.03rem, 4.88cqw, 1.42rem); }
 	.story h1 { font-size: 13.2cqw; line-height: 1.22; }
 	.story .metric { font-size: 14.5cqw; }
 	.story > p:not(.label) { max-width: 30em; }

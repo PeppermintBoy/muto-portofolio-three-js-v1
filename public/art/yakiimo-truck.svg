@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 484">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f6b55f"/><stop offset="1" stop-color="#ed6e44"/>
+    </linearGradient>
+    <g id="wheel" stroke="#502729" stroke-width="7">
+      <circle r="49" fill="#543335"/>
+      <circle r="33" fill="#955047" stroke-width="3"/>
+      <circle r="24" fill="#ffdda0"/>
+      <circle r="8" fill="#bd5542" stroke-width="4"/>
+      <path d="M-35 -20q10-18 35-20" fill="none" stroke="#aa7060" stroke-linecap="round" stroke-width="4"/>
+    </g>
+    <path id="spark" d="M0-19Q2-2 15 0Q2 2 0 19Q-2 2-15 0Q-2-2 0-19" fill="#ffe293"/>
+    <g id="sweet" stroke="#56232c" stroke-width="4">
+      <path d="M-17 26Q-27-4-9-26Q9-42 18-19Q29 7 8 26Q-5 35-17 26Z" fill="#ae4460"/>
+      <ellipse cx="3" cy="-20" rx="15" ry="9" fill="#ffcd61" transform="rotate(14 3 -20)"/>
+      <path d="M-9-4l-1 5m17 8-2 4" stroke-linecap="round" stroke="#f48680"/>
+    </g>
+  </defs>
+  <circle cx="333" cy="236" r="210" fill="url(#sun)"/>
+  <path d="M141 147A211 211 0 0 1 503 114" fill="none" stroke="#ffdc90" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <ellipse cx="320" cy="441" rx="281" ry="14" fill="#511d23" opacity=".62"/>
+  <use href="#spark" x="64" y="179"/><use href="#spark" x="549" y="76"/>
+  <use href="#spark" x="607" y="201"/><use href="#spark" x="104" y="102" transform="translate(52 51) scale(.5)"/>
+  <use href="#spark" transform="translate(24 245) scale(.6)"/>
+  <g stroke="#ffefc3" fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M151 85c9-17-12-23-1-38m24 35c14-20-11-29 3-51M411 91q22-3 25-19t28-14q17 3 18 19h13"/>
+    <path d="M224 86h20q8-26 32-20t21 18h15" stroke-width="4"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke="#502729" stroke-width="6">
+    <!-- Coachwork and service hatch -->
+    <path d="M82 393V290l43-96q5-11 24-11h73v-49q0-24 24-24h300q30 0 30 30v251Z" fill="#ffebba" stroke="#ffebba" stroke-width="18"/>
+    <path d="M207 391V138q0-30 31-30h309q28 0 28 28v255Z" fill="#ffedc3"/>
+    <path d="M552 126q15 5 15 18v235h-17Z" fill="#efbb83" stroke="none"/>
+    <path d="M206 338h369v53H206Z" fill="#be4c44"/>
+    <path d="M207 352h368" stroke="#ed8560" stroke-width="5"/>
+    <rect x="248" y="162" width="288" height="161" rx="10" fill="#873c3d"/>
+    <path d="M264 302V190h257v112Z" fill="#592932" stroke-width="4"/>
+    <path d="M278 196q119 58 230 0" fill="none" stroke="#ffca64" stroke-width="3"/>
+    <g stroke="none" fill="#ffdc88">
+      <circle cx="299" cy="208" r="5"/><circle cx="334" cy="220" r="5"/><circle cx="372" cy="225" r="5"/>
+      <circle cx="412" cy="225" r="5"/><circle cx="452" cy="217" r="5"/><circle cx="488" cy="206" r="5"/>
+    </g>
+    <!-- The potato at the window -->
+    <path d="M294 314c-8-29-9-63 8-81 13-14 54-12 67 6 13 19 16 52 9 75Z" fill="#c45470"/>
+    <ellipse cx="335" cy="239" rx="35" ry="14" fill="#ffdf82" transform="rotate(7 335 239)" stroke-width="4"/>
+    <path d="M311 267v5m46-5v5" stroke-width="7"/>
+    <path d="M325 274q10 14 19 0" fill="none" stroke-width="4"/>
+    <path d="M300 280h10m49 0h10" stroke="#ff9687"/>
+    <path d="M292 297q-18-26-22-7-1 15 18 20m88-13q21-24 22-7 0 16-19 19" fill="#c45470" stroke-width="4"/>
+    <!-- Roasted potatoes, basket and counter -->
+    <use href="#sweet" transform="translate(427 278) rotate(-20) scale(.85)"/>
+    <use href="#sweet" transform="translate(491 275) rotate(27) scale(.9)"/>
+    <use href="#sweet" transform="translate(458 271) rotate(6)"/>
+    <path d="M401 279h115l-14 37h-89Z" fill="#e9a052"/>
+    <path d="M411 291h96m-89 12h83m-75-17 6 21m15-21 2 21m19-21-2 21m24-21-5 21" stroke="#994727" stroke-width="3"/>
+    <rect x="240" y="313" width="302" height="18" rx="7" fill="#ffd38a"/>
+    <!-- Canvas awning -->
+    <path d="M249 139h290l17 42v9q-18 23-36 0-18 23-36 0-18 23-36 0-18 23-36 0-18 23-36 0-18 23-36 0-18 23-36 0-18 23-36 0-18 23-36 0v-9Z" fill="#ffe49a"/>
+    <path d="M249 139h32l-13 42v9q-18 23-36 0v-9Zm65 0h32l-6 42v9q-18 23-36 0v-9Zm64 0h32l2 42v9q-18 23-36 0v-9Zm64 0h32l10 42v9q-18 23-36 0v-9Zm65 0h32l17 42v9q-18 23-36 0v-9Z" fill="#d85641" stroke-width="4"/>
+    <path d="M232 181h324" stroke-width="4"/>
+    <!-- Cab -->
+    <path d="M50 390v-65q0-21 30-33l44-92q7-16 25-16h65q14 0 14 14v192Z" fill="#bd4b51" stroke="#ffebba" stroke-width="18"/>
+    <path d="M50 390v-65q0-21 30-33l44-92q7-16 25-16h65q14 0 14 14v192Z" fill="#bc4d57"/>
+    <path d="M79 293l46-95q7-13 23-13h65q14 0 14 13v17h-79l-39 78Z" fill="#ffebba"/>
+    <path d="M116 287l34-70h52v70Z" fill="#653239" stroke-width="5"/>
+    <path d="m172 231-27 42m44-38-16 26" stroke="#b57967" stroke-width="4"/>
+    <path d="M195 307h-18m-53 15v-18m104 40V228" fill="none" stroke-width="5"/>
+    <path d="M50 322h17q12 0 12 12v7q0 7-9 7H50Z" fill="#ffcf64" stroke-width="4"/>
+    <rect x="41" y="367" width="544" height="29" rx="11" fill="#ffdd99"/>
+    <path d="M263 385h139" stroke="#c5744d"/>
+    <!-- Roof sign -->
+    <g transform="translate(166 142) rotate(-15) scale(1.46)">
+      <path d="M-19 31q-10-10-9-46c1-26 52-27 55 0Q27 18 12 31Z" fill="#b64560" stroke-width="4"/>
+      <ellipse cy="-18" rx="27" ry="14" fill="#ffce6b" stroke-width="4"/>
+      <path d="M-15-17q13-9 27-2" fill="none" stroke="#fff0b8" stroke-width="3"/>
+      <path d="M-18 4v4M13 9l-2 6" stroke="#f27c80" stroke-width="3"/>
+    </g>
+    <use href="#wheel" x="151" y="392"/><use href="#wheel" x="482" y="392"/>
+  </g>
+</svg>

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
+import { gzipSync } from 'node:zlib';
 
 import { pages } from '../site/layout.js';
 import { projects, projectPath } from '../site/projects.js';
@@ -30,7 +31,7 @@ test('every route builds a standalone page with a canonical URL in the sitemap',
 
 test('internal links, fragment targets and assets resolve in the production build', () => {
 	for (const [path, page] of Object.entries(html)) {
-		for (const [, value] of page.matchAll(/\b(?:href|src)="([^"]*)"/g)) {
+		for (const [, value] of page.matchAll(/\b(?:href|src|data-photo|data-model)="([^"]*)"/g)) {
 			const url = new URL(value, origin + path);
 			if (url.origin !== origin) continue;
 			const message = `${path} → ${value}`;
@@ -47,6 +48,23 @@ test('internal links, fragment targets and assets resolve in the production buil
 	for (const [, view] of html['/'].matchAll(/data-angle="([^"]+)"/g)) {
 		assert.ok(existsSync(`dist/art/${view}.webp`), view);
 	}
+	for (const project of projects) {
+		if (project.cover) assert.ok(existsSync('dist/art/' + project.cover), project.cover);
+	}
+});
+
+test('the homepage starts with a still and keeps the interactive plane on demand', () => {
+	const home = html['/'];
+	assert.match(home, /src="\/art\/signature\.webp"/);
+	assert.doesNotMatch(home, /(?:href|src)="[^"]*(?:\.glb|GLTFLoader|three-core|aircraft-renderer)/);
+	const entry = home.match(/<script type="module"[^>]+src="([^"]+)"/)[1];
+	assert.ok(gzipSync(read('dist' + entry)).length < 5 * 1024, 'Initial JS exceeds 5 KiB gzipped');
+	const model = readFileSync('dist/models/aircraft.glb');
+	assert.ok(model.length < 300 * 1024, 'Homepage model exceeds 300 KiB');
+	assert.equal(model.toString('ascii', 0, 4), 'glTF');
+	const manifest = JSON.parse(model.toString('utf8', 20, 20 + model.readUInt32LE(12)));
+	assert.equal(manifest.meshes.flatMap(mesh => mesh.primitives).length, 1);
+	assert.ok(manifest.images.every(image => image.mimeType === 'image/webp' && !image.uri));
 });
 
 test('the logbook, homepage selections and circular project navigation agree', () => {

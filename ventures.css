@@ -1,0 +1,188 @@
+/* Local to the three venture pages. Keep the portfolio navigation in place. */
+.venture {
+	background: var(--paper);
+	color: var(--ink);
+	color-scheme: light;
+}
+.venture .project-nav a { border-color: var(--rule); }
+.venture .project-nav a:hover { border-color: var(--rust); }
+.venture .story h1 { line-height: .94; }
+.venture .button { border-radius: 3em; }
+.venture .button:hover { color: var(--paper); background: var(--ink); }
+.venture .notes { align-items: center; }
+.venture .showpiece::before {
+	content: "";
+	position: absolute;
+	inset: 0 -100vw;
+	z-index: -1;
+}
+
+/* Mute Motion — the store's charcoal, sand and terracotta */
+.mute-motion {
+	--ink: #1c1917;
+	--paper: #f7f5f1;
+	--muted: #5d534b;
+	--rule: #d7cfc5;
+	--rust: #a34b2d;
+}
+.mute-motion .site-header { border: none; }
+.mute-motion .showpiece::before { background: linear-gradient(to right, #241f1c 50%, #f3ede4 50%); }
+.mute-motion .story {
+	--ink: #f7f5f1;
+	--paper: #241f1c;
+	--muted: #e2dcd5;
+	--rust: #fc9b6d;
+	color: var(--ink);
+}
+.mute-motion .story .label { color: var(--ink); font-size: clamp(.66rem, 1.12cqw, .86rem); }
+.mute-motion .story .label::before { display: none; }
+.mute-motion .story svg { width: 4.4em; }
+.mute-motion .story h1 {
+	font-size: 10cqw;
+	text-transform: uppercase;
+	letter-spacing: -.063em;
+	font-weight: 800;
+	line-height: .86;
+	margin-block: .43em .34em;
+}
+.mute-motion .story .button { color: white; background: #a34b2d; }
+.mute-motion .story .button:hover { background: #883b21; }
+.kit { align-self: center; display: grid; justify-items: center; gap: 1cqw; padding: 2.5cqw 0 1cqw; }
+.kit img {
+	width: 43cqw;
+	aspect-ratio: 4 / 5;
+	object-fit: contain;
+	mix-blend-mode: multiply;
+	mask-image: linear-gradient(transparent, black 4% 94%, transparent),
+		linear-gradient(to right, transparent, black 4% 96%, transparent);
+	mask-composite: intersect;
+}
+.kit figcaption { display: flex; align-items: center; gap: 2.4cqw; }
+.kit button {
+	color: var(--muted);
+	font-size: clamp(.78rem, 1.42cqw, 1rem);
+	font-weight: 500;
+	min-height: 44px;
+}
+.kit button:hover { color: var(--rust); }
+.kit [aria-pressed="true"] {
+	color: var(--ink);
+	text-decoration: underline 2px var(--rust);
+	text-underline-offset: .45em;
+}
+.mute-motion .notes { border: none; }
+.mute-motion .notes h2 { font-size: 4.7cqw; font-weight: 700; }
+
+/* Bokuranoyakiimo — the red truck and its striped awning */
+.bokuranoyakiimo {
+	--paper: #8f292a;
+	--ink: #fff2d4;
+	--muted: #ffdfbb;
+	--rust: #ffcf79;
+	--rule: #b7594d;
+	--display: "Iowan Old Style", Georgia, serif;
+	color-scheme: dark;
+	background: radial-gradient(ellipse at 75% 22%, #ad3a30, var(--paper) 48%);
+}
+.bokuranoyakiimo .story h1 {
+	font-family: var(--display);
+	font-size: 9.7cqw;
+	font-weight: 700;
+	letter-spacing: -.06em;
+	line-height: .87;
+}
+.bokuranoyakiimo em {
+	color: var(--rust);
+	font-family: var(--display);
+	font-weight: inherit;
+	font-size: 1.05em;
+}
+.bokuranoyakiimo .button { background: var(--rust); color: #55201d; }
+.stand { transform: rotate(-3deg); padding-block: 4cqw; }
+.stand img { width: 100%; }
+.stand figcaption {
+	text-align: center;
+	font: 800 3.25cqw/1.3 "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+	letter-spacing: .13em;
+	text-shadow: 0 .1em #691c24;
+}
+.bokuranoyakiimo .notes {
+	position: relative;
+	--ink: #4c2522;
+	--muted: #643932;
+	--rust: #a3302e;
+	background: #fff1d3;
+	box-shadow: 0 0 0 100vmax #fff1d3;
+	clip-path: inset(0 -100vmax);
+	color: var(--ink);
+	border: none;
+	margin-bottom: 5.6cqw;
+}
+.bokuranoyakiimo .notes::before {
+	content: "";
+	position: absolute;
+	inset: 0 -100vw auto;
+	height: 1.1cqw;
+	background: repeating-linear-gradient(90deg, #d35a42 0 4cqw, #ffd384 4cqw 8cqw);
+}
+.bokuranoyakiimo .notes h2 { font-family: var(--display); font-weight: bold; }
+.stars { display: block; font-size: 2.1cqw; color: #ae392e; letter-spacing: .13em; margin-bottom: .45em; }
+.pot { float: right; width: 25%; margin: 0 0 1rem 1.8cqw; }
+
+/* CarMind — the orca mark and a quiet waterline */
+.carmind {
+	--ink: #101114;
+	--paper: #f5f6f8;
+	--rust: #155bc4;
+	--rule: #cfd5dc;
+	--muted: #454d57;
+	background: radial-gradient(ellipse at 75% 22%, white, #f5f6f8 55%, #e9edf3);
+}
+.carmind .story h1 { font-weight: 700; letter-spacing: -.07em; font-size: 10.7cqw; }
+.carmind .story .label::before {
+	border-radius: 50%;
+	width: .65em;
+	height: .65em;
+	background-color: #1770ff;
+	box-shadow: 0 0 0 .35em #1770ff15;
+}
+.carmind .button:hover { background: var(--rust); }
+.orca { overflow: visible; width: 100%; }
+
+@media (max-width: 900px) {
+	.mute-motion .story .label { gap: .86em; letter-spacing: .04em; }
+	.mute-motion .story svg { width: 3.4em; }
+	.kit figcaption { gap: 1.6cqw; }
+	.pot { display: none; }
+}
+@media (max-width: 660px) {
+	.venture .story { padding-block: 11cqw 6cqw; }
+	.venture .actions { gap: .5rem 1rem; }
+	.venture .button { gap: .85em; padding-inline: 1.2em; }
+	.mute-motion .showpiece::before { background: #241f1c; }
+	.mute-motion .story { padding-bottom: 10cqw; }
+	.mute-motion .story h1 { font-size: 19cqw; }
+	.kit {
+		background: #f3ede4;
+		box-shadow: 0 0 0 100vmax #f3ede4;
+		clip-path: inset(0 -100vmax);
+		width: 100%;
+		padding: 4cqw 0 3cqw;
+	}
+	.kit img { width: min(83cqw, 340px); }
+	.kit figcaption { gap: 4.6cqw; }
+	.mute-motion .notes h2 { font-size: 9cqw; }
+	.bokuranoyakiimo .story h1 { font-size: 19.4cqw; }
+	.stand { width: min(94%, 420px); justify-self: center; padding: 0 0 12cqw; }
+	.stand figcaption { font-size: 6.25cqw; }
+	.bokuranoyakiimo .notes { margin-bottom: 10cqw; }
+	.bokuranoyakiimo .notes::before { height: 2cqw; }
+	.stars { font-size: 5cqw; }
+	.pot { display: block; width: 20%; margin-left: 4cqw; }
+	.carmind .story h1 { font-size: 20cqw; }
+	.orca { width: min(89%, 370px); justify-self: center; margin-bottom: 5cqw; }
+}
+@media (max-width: 375px) {
+	.kit figcaption { gap: 3cqw; }
+	.venture .actions a { font-size: .81rem; }
+}

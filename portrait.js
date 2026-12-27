@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { bindTurntable } from './turntable.js';
 
 // This portrait only needs a frame when the camera size or the model's yaw changes.
 export async function initPortrait(container) {
@@ -39,31 +40,10 @@ export async function initPortrait(container) {
 	resize();
 	new ResizeObserver(resize).observe(container);
 
-	let drag;
-	canvas.addEventListener('pointerdown', event => {
-		if (!event.isPrimary || event.button !== 0) return;
-		canvas.setPointerCapture(event.pointerId);
-		drag = { x: event.clientX, angle: model.rotation.y };
-	});
-	canvas.addEventListener('pointermove', event => {
-		if (!drag || !canvas.hasPointerCapture(event.pointerId)) return;
-		rotate(drag.angle + (event.clientX - drag.x) * Math.PI * 2 / canvas.clientWidth);
-	});
-	canvas.addEventListener('lostpointercapture', () => { drag = null; });
-
-	const step = direction => rotate(model.rotation.y + direction * Math.PI / 6);
-	canvas.addEventListener('keydown', event => {
-		if (!['ArrowLeft', 'ArrowRight', 'Home'].includes(event.key)) return;
-		event.preventDefault();
-		if (event.key === 'Home') rotate(start);
-		else step(event.key === 'ArrowLeft' ? -1 : 1);
-	});
-
 	const controls = document.querySelector('.turn-controls');
-	for (const button of controls.querySelectorAll('[data-turn]')) {
-		button.addEventListener('click', () => step(Number(button.dataset.turn)));
-	}
-	controls.querySelector('[data-reset]').addEventListener('click', () => rotate(start));
+	const reset = () => rotate(start);
+	bindTurntable(canvas, controls.querySelectorAll('[data-turn]'), delta => rotate(model.rotation.y + delta), reset);
+	controls.querySelector('[data-reset]').addEventListener('click', reset);
 	canvas.hidden = false;
 	controls.hidden = false;
 	container.querySelector('img').hidden = true;

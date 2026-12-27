@@ -152,7 +152,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 }
 .dial { position: absolute; height: 111%; width: 100%; color: #b7ac99; opacity: .8; overflow: visible; z-index: -1; }
 .dial-points { fill: var(--rust); }
-.flight img {
+.flight img, .flight canvas {
 	position: absolute;
 	width: 110%;
 	max-width: none;
@@ -161,14 +161,27 @@ main { flex: 1; display: flex; flex-direction: column; }
 	top: -4%;
 	object-fit: contain;
 	filter: drop-shadow(0 1.45cqw 1cqw #4d362716);
-	transform: rotate(-2.5deg);
+	pointer-events: none;
 }
-.flight img[data-view="profile"] { width: 96%; left: 2%; transform: none; }
-.flight img[data-view="plan"] { width: 92%; height: 96%; inset: 2% 0 0 4%; transform: none; }
+.flight img { transform: rotate(-2.5deg); }
+.flight canvas { filter: hue-rotate(15deg) saturate(1.08) brightness(1.14) contrast(1.1); }
+.flight[tabindex] { cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }
+.flight[tabindex]:active { cursor: grabbing; }
+.flight-tip {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	font: 500 clamp(.67rem, 1.1cqw, .78rem)/1.4 var(--mono);
+	color: var(--muted);
+	pointer-events: none;
+}
+.aircraft .air-turn { font: 500 1.32rem var(--sans); color: var(--rust); }
+.aircraft .air-turn:hover { color: var(--ink); }
+.flight[data-view="profile"] :is(img,canvas) { width: 96%; left: 2%; transform: none; }
+.flight[data-view="plan"] :is(img,canvas) { width: 92%; height: 96%; inset: 2% 0 0 4%; transform: none; }
 .angles, .angles > div { display: flex; align-items: center; justify-content: center; }
 .angles { gap: .6em; position: relative; font-size: clamp(.75rem, 1.34cqw, .9rem); color: var(--muted); }
 .angles > div { gap: 1.35em; }
-.angles svg { width: 1.4em; color: var(--rust); }
 .angles button { min-height: 44px; min-width: 44px; }
 .angles [aria-pressed="true"] {
 	color: var(--ink);
@@ -192,6 +205,9 @@ main { flex: 1; display: flex; flex-direction: column; }
 	font-size: clamp(1.08rem, 2.25cqw, 1.55rem);
 }
 .entry strong { font-weight: 550; line-height: 1.16; letter-spacing: -.035em; }
+.venture-mark { width: min(100%, 1.34em); aspect-ratio: 1; display: grid; place-items: center; }
+.venture-mark img { width: 100%; }
+.venture-mark .carmind-logo { transform: translateY(14%) scale(1.7); clip-path: inset(16% 23% 36% 22%); }
 .entry-note { font-size: clamp(.865rem, 1.6cqw, 1.05rem); color: var(--muted); line-height: 1.36; letter-spacing: -.01em; }
 .entry .diagonal { justify-self: end; width: 1.12em; height: 1.12em; }
 
@@ -271,10 +287,11 @@ main { flex: 1; display: flex; flex-direction: column; }
 	.intro br { display: none; }
 	.bio { max-width: 33ch; font-size: clamp(.97rem, 4.45cqw, 1.18rem); }
 	.aircraft { min-height: calc(44px + 57cqw); gap: 1cqw; }
-	.flight img { width: 95%; left: 2.5%; height: 102%; top: -1%; }
+	.flight img, .flight canvas { width: 95%; left: 2.5%; height: 102%; top: -1%; }
 	.dial { height: 98%; width: 77%; }
 	.angles { font-size: .75rem; }
 	.angles > div { gap: .85em; }
+	.aircraft .angles { gap: .25rem; }
 	.selection-title { min-height: 58px; }
 	.selection-title h2 { font-size: clamp(1.15rem, 5.65cqw, 1.54rem); }
 	.selection-title .forward { font-size: clamp(.775rem, 3.65cqw, .94rem); gap: .3em; }

@@ -2,6 +2,9 @@
 export const projects = [
 	{
 		slug: 'mute-motion',
+		theme: '#f7f5f1',
+		cover: 'mute-motion.webp',
+		mark: 'mountains.svg',
 		name: 'Mute Motion',
 		category: 'Snowboard training',
 		year: '2026',
@@ -11,6 +14,9 @@ export const projects = [
 	},
 	{
 		slug: 'bokuranoyakiimo',
+		theme: '#8f292a',
+		cover: 'kiln.webp',
+		mark: 'sweet-potato.svg',
 		name: 'Bokuranoyakiimo',
 		category: 'Food & retail',
 		year: '2026',
@@ -20,6 +26,9 @@ export const projects = [
 	},
 	{
 		slug: 'carmind',
+		theme: '#f5f6f8',
+		cover: 'carmind.webp',
+		mark: 'carmind.svg',
 		name: 'CarMind',
 		category: 'New venture',
 		year: 'TBA',
@@ -29,6 +38,7 @@ export const projects = [
 	},
 	{
 		slug: 'xr-cockpit',
+		cover: 'fan.webp',
 		name: 'XR cockpit',
 		category: 'Aircraft training',
 		year: '2023',
@@ -38,6 +48,7 @@ export const projects = [
 	},
 	{
 		slug: 'webxr-scene',
+		cover: 'blue.webp',
 		name: 'WebXR scene',
 		category: 'Rendering performance',
 		year: '2026',
@@ -47,6 +58,7 @@ export const projects = [
 	},
 	{
 		slug: 'character-viewer',
+		cover: 'clay.webp',
 		name: '3D character viewer',
 		category: 'Real-time 3D',
 		year: '2026',

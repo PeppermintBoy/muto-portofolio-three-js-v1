@@ -1,3 +1,5 @@
+import { setupAircraft } from './aircraft.js';
+
 // Preserve bookmarks to the sections moved out of the original one-page site.
 if (location.pathname === '/' && ['#about', '#skills', '#contact'].includes(location.hash)) {
 	location.replace('/' + location.hash.slice(1) + '/');
@@ -28,17 +30,15 @@ function enablePicker(container, select) {
 	container.hidden = false;
 }
 
-const plane = document.querySelector('#airplane');
-if (plane) {
-	const views = {
-		signature: plane.alt,
-		profile: 'A vintage copper biplane in side view.',
-		plan: 'A vintage copper biplane from directly above.',
-	};
-	enablePicker(document.querySelector('.aircraft .angles'), ({ angle }) => {
-		plane.src = '/art/' + angle + '.webp';
-		plane.dataset.view = angle;
-		plane.alt = views[angle];
+const aircraft = document.querySelector('.aircraft');
+if (aircraft) setupAircraft(aircraft);
+
+const kit = document.querySelector('.kit');
+if (kit) {
+	const photo = kit.querySelector('img');
+	enablePicker(kit.querySelector('figcaption'), ({ photo: src, description }) => {
+		photo.src = src;
+		photo.alt = description;
 	});
 }
 

@@ -5,7 +5,7 @@
 		<p class="bio">I’ve maintained aircraft, built training software and started <a href="#ventures">three ventures</a>.</p>
 	</div>
 	<figure class="aircraft" aria-label="Aircraft from my WebXR scene">
-		<div class="flight">
+		<div class="flight" id="airplane" role="group" aria-label="Aircraft rotation" aria-describedby="flight-help" data-model="/models/aircraft.glb">
 			<svg class="dial" viewBox="-210 -210 420 420" aria-hidden="true" fill="none" stroke="currentColor">
 				<circle r="178"/>
 				<circle r="138" stroke-dasharray="2 5"/>
@@ -17,17 +17,19 @@
 					<circle cx="178" r="3.6"/>
 				</g>
 			</svg>
-			<img id="airplane" src="/art/signature.webp" fetchpriority="high" alt="A vintage copper biplane seen from the front and above.">
+			<img src="/art/signature.webp" fetchpriority="high" draggable="false" alt="A vintage copper biplane seen from the front and above.">
+			<canvas hidden aria-label="Rotatable copper biplane"></canvas>
+			<span class="flight-tip" role="status"></span>
 		</div>
 		<figcaption class="angles" hidden>
-			<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-				<path d="M2.7 6.9 12 1.7l9.3 5.2v10.3L12 22.4l-9.3-5.2zM2.7 7l9.3 5.1 9.3-5.2M12 12v10.4"/>
-			</svg>
+			<span class="sr-only" id="flight-help">Drag sideways or use the left and right arrow keys to rotate. Press Home to return to perspective.</span>
+			<button class="air-turn" data-turn="-1" aria-label="Turn airplane left">←</button>
 			<div role="group" aria-label="Aircraft view">
 				<button data-angle="signature" aria-controls="airplane" aria-pressed="true">Perspective</button>
 				<button data-angle="profile" aria-controls="airplane" aria-pressed="false">Side</button>
 				<button data-angle="plan" aria-controls="airplane" aria-pressed="false">Top</button>
 			</div>
+			<button class="air-turn" data-turn="1" aria-label="Turn airplane right">→</button>
 		</figcaption>
 	</figure>
 </section>

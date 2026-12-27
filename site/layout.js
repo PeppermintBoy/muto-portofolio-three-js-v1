@@ -54,7 +54,9 @@ function projectList(group) {
 	const entries = group ? projects.filter(p => p.group === group) : projects;
 	return `<ul class="entries">${entries.map((p, i) => `
 		<li><a href="${projectPath(p)}" class="entry">
-			<span class="label">${group ? number(i + 1) : p.year}</span>
+			${group === 'ventures' && p.mark
+				? `<span class="venture-mark"><img src="/art/${p.mark}" class="${p.slug}-logo" loading="lazy" alt=""></span>`
+				: `<span class="label">${group ? number(i + 1) : p.year}</span>`}
 			<strong>${escape(p.name)}</strong>
 			<span class="entry-note">${escape(group ? p.summary : p.category)}</span>
 			<span class="diagonal" aria-hidden="true"></span>
@@ -112,7 +114,10 @@ export function renderDocument(path, content) {
 	const url = origin + path;
 	const body = content.replace(/<!-- list:(selected|ventures|all) -->/g, (_, group) =>
 		projectList(group === 'all' ? null : group));
-	const className = page.log ? 'logbook' : page.dark ? 'turbine' : 'signature-page';
+	const venture = page.project?.group === 'ventures';
+	const className = venture ? 'turbine venture ' + page.project.slug
+		: page.log ? 'logbook' : page.dark ? 'turbine' : 'signature-page';
+	const theme = page.project?.theme ?? (page.dark ? '#141512' : '#f4f1ea');
 	return `<!doctype html>
 <html lang="en">
 <head>
@@ -120,7 +125,7 @@ export function renderDocument(path, content) {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>${title}</title>
 	<meta name="description" content="${description}">
-	<meta name="theme-color" content="${page.dark ? '#141512' : '#f4f1ea'}">
+	<meta name="theme-color" content="${theme}">
 	<link rel="canonical" href="${url}">
 	<link rel="icon" type="image/svg+xml" href="/icons/muto.svg">
 	<link rel="apple-touch-icon" href="/icons/muto_digital_favicon.png">
@@ -129,10 +134,11 @@ export function renderDocument(path, content) {
 	<meta property="og:title" content="${title}">
 	<meta property="og:description" content="${description}">
 	<meta property="og:url" content="${url}">
-	<meta property="og:image" content="${origin}/art/signature.webp">
+	<meta property="og:image" content="${origin}/art/${page.project?.cover ?? 'signature.webp'}">
 	<meta name="twitter:card" content="summary_large_image">
 	${path === '/' ? `<script type="application/ld+json">${JSON.stringify(person)}</script>` : ''}
 	<link rel="stylesheet" href="/style.css">
+	${venture ? '<link rel="stylesheet" href="/ventures.css">' : ''}
 	<script type="module" src="/main.js"></script>
 </head>
 <body class="${className}">

@@ -5,319 +5,164 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 
-let yoyoMixer;
-
-const MAX_PIXEL_RATIO = 1.5;
-const MAX_REFLECTION_SIZE = 1024;
-const screenSize = {
-	width: 1,
-	height: 1,
-};
-
-export function initSceneExperience(container) {
-	const canvas = container.querySelector('.webgl');
-
-	if (!canvas) {
-		return;
-	}
-
-	updateScreenSize(container);
-
-	const scene = initScene();
-	const camera = initCamera();
-	const renderer = initRenderer(canvas);
-	const controls = initControls(camera, canvas);
-	const loadingManager = initLoadingManager(renderer, container);
-
-	initLights(scene);
-	initModels(scene, loadingManager);
-	initText(scene, loadingManager);
-
-	const groundMirror = initFloor(scene, renderer);
-
-	initWebXR(renderer, scene, camera);
-	watchSceneResize(container, camera, renderer, groundMirror);
-	animate(container, renderer, scene, camera, controls);
-}
-
-function updateScreenSize(container) {
-	const bounds = container.getBoundingClientRect();
-	screenSize.width = Math.max(1, Math.round(bounds.width));
-	screenSize.height = Math.max(1, Math.round(bounds.height));
-}
-
-function initLoadingManager(renderer, container) {
-	const loadingScreen = container.querySelector('[data-loading-screen]');
-	const loadingProgress = container.querySelector('[data-loading-progress]');
-	const loadingProgressBar = container.querySelector('[data-loading-progress-bar]');
-	const loadingManager = new THREE.LoadingManager();
-	let highestProgress = 0;
-
-	loadingManager.onProgress = (_url, loaded, total) => {
-		const progress = Math.max(
-			highestProgress,
-			Math.round((loaded / total) * 100)
-		);
-
-		highestProgress = progress;
-		loadingProgress.textContent = `${progress}%`;
-		loadingProgressBar.style.transform = `scaleX(${progress / 100})`;
-	};
-
-	loadingManager.onError = url => {
-		console.error(`Error loading asset: ${url}`);
-	};
-
-	loadingManager.onLoad = () => {
-		loadingProgress.textContent = '100%';
-		loadingProgressBar.style.transform = 'scaleX(1)';
-		container.dataset.sceneState = 'ready';
-
-		requestAnimationFrame(() => {
-			loadingScreen.classList.add('fade-out');
-			loadingScreen.addEventListener(
-				'transitionend',
-				() => loadingScreen.remove(),
-				{ once: true }
-			);
-		});
-
-		initVRButton(renderer, container);
-	};
-
-	return loadingManager;
-}
-
-async function initVRButton(renderer, container) {
-	if (!navigator.xr) {
-		return;
-	}
-
-	try {
-		const isSupported = await navigator.xr.isSessionSupported('immersive-vr');
-
-		if (!isSupported) {
-			return;
-		}
-
-		const { VRButton } = await import('three/addons/webxr/VRButton.js');
-		container.appendChild(VRButton.createButton(renderer));
-	} catch (error) {
-		console.error('Error initializing WebXR', error);
-	}
-}
-
-function initScene() {
-	const scene = new THREE.Scene();
-	scene.background = new THREE.Color(0x080807);
-	return scene;
-}
-
-function initCamera() {
-	const camera = new THREE.PerspectiveCamera(
-		42,
-		screenSize.width / screenSize.height,
-		0.1,
-		500
-	);
-
-	camera.position.set(28, 22, 52);
-	return camera;
-}
-
-function initLights(scene) {
-	const fillLight = new THREE.HemisphereLight(0xffffff, 0x202030, 2.4);
-	scene.add(fillLight);
-
-	const pointLight = new THREE.PointLight(0xfff4e8, 450, 100, 2);
-	pointLight.position.set(10, 20, 20);
-	scene.add(pointLight);
-
-	const directionalLight = new THREE.DirectionalLight(0xffffff, 2.8);
-	directionalLight.position.set(5, 10, 7.5);
-	scene.add(directionalLight);
-}
-
-function initModels(scene, loadingManager) {
-	const modelLoader = new GLTFLoader(loadingManager);
-
-	modelLoader.load(
-		'/models/vintage_toy_airplane_2/scene.gltf',
-		gltf => {
-			gltf.scene.position.set(0, 0, 0);
-			gltf.scene.scale.setScalar(0.02);
-			scene.add(gltf.scene);
-		},
-		undefined,
-		error => console.error('Error loading aircraft GLTF file', error)
-	);
-
-	modelLoader.load(
-		'/models/baby_robot__3dcoat/scene.gltf',
-		gltf => {
-			gltf.scene.position.set(-5, 0, 10);
-			gltf.scene.scale.setScalar(0.05);
-			scene.add(gltf.scene);
-		},
-		undefined,
-		error => console.error('Error loading robot GLTF file', error)
-	);
-
-	modelLoader.load(
-		'/models/avaturn/yoyo_laydown.glb',
-		glb => {
-			glb.scene.position.set(5, 0, 5);
-			glb.scene.rotateY(0.5);
-			glb.scene.scale.setScalar(10);
-			scene.add(glb.scene);
-
-			yoyoMixer = new THREE.AnimationMixer(glb.scene);
-			glb.animations.forEach(animation => {
-				yoyoMixer.clipAction(animation).play();
-			});
-		},
-		undefined,
-		error => console.error('Error loading Avaturn GLB file', error)
-	);
-}
-
-function initText(scene, loadingManager) {
-	const fontLoader = new FontLoader(loadingManager);
-
-	fontLoader.load('/fonts/Oswald_Medium_Regular.json', font => {
-		const textGeometry = new TextGeometry('Nathan Muto', {
-			font,
-			size: 1.2,
-			depth: 0.1,
-		});
-		const textMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
-		const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-
-		textMesh.position.set(8, 0, 6);
-		scene.add(textMesh);
-	});
-}
-
-function initFloor(scene, renderer) {
-	const geometry = new THREE.CircleGeometry(40, 64);
-	const groundMirror = new Reflector(geometry, {
-		clipBias: 0.003,
-		textureWidth: 512,
-		textureHeight: 512,
-		color: 0x889999,
-	});
-
-	groundMirror.position.y = -0.1;
-	groundMirror.rotateX(-Math.PI / 2);
-	updateReflectorSize(groundMirror, renderer);
-	scene.add(groundMirror);
-
-	return groundMirror;
-}
-
-function initRenderer(canvas) {
-	const renderer = new THREE.WebGLRenderer({
-		canvas,
-		powerPreference: 'high-performance',
-	});
-
-	renderer.setPixelRatio(getPixelRatio());
-	renderer.setSize(screenSize.width, screenSize.height, false);
+export async function initSceneExperience(container) {
+	const viewport = container.querySelector('[data-viewport]');
+	const canvas = viewport.querySelector('canvas');
+	const renderer = new THREE.WebGLRenderer({ canvas, powerPreference: 'high-performance' });
 	renderer.xr.enabled = true;
 
-	return renderer;
-}
+	const scene = new THREE.Scene();
+	scene.background = new THREE.Color(0x080807);
+	const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 500);
+	camera.position.set(28, 22, 52);
 
-function getPixelRatio() {
-	return Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
-}
-
-function updateReflectorSize(reflector, renderer) {
-	const pixelRatio = renderer.getPixelRatio();
-	const textureWidth = Math.min(
-		MAX_REFLECTION_SIZE,
-		Math.max(512, Math.ceil(screenSize.width * pixelRatio * 0.5))
-	);
-	const textureHeight = Math.min(
-		MAX_REFLECTION_SIZE,
-		Math.max(512, Math.ceil(screenSize.height * pixelRatio * 0.5))
-	);
-
-	reflector.getRenderTarget().setSize(textureWidth, textureHeight);
-}
-
-function initControls(camera, canvas) {
+	// Let normal scrolling pass through the embedded viewer. Trackpad pinches
+	// and touch gestures can still zoom, as can the buttons below the canvas.
+	canvas.addEventListener('wheel', event => {
+		if (!event.ctrlKey) event.stopImmediatePropagation();
+	}, { passive: true, capture: true });
 	const controls = new OrbitControls(camera, canvas);
-
 	controls.target.set(2, 2, 4);
 	controls.maxPolarAngle = Math.PI / 2.5;
-	controls.enableDamping = true;
 	controls.enablePan = false;
-	controls.enableZoom = true;
 	controls.minDistance = 10;
-	controls.maxDistance = 100;
+	controls.maxDistance = 110;
 	controls.update();
+	controls.saveState();
 
-	return controls;
-}
+	const point = new THREE.PointLight(0xfff4e8, 450, 100, 2);
+	point.position.set(10, 20, 20);
+	const sun = new THREE.DirectionalLight(0xffffff, 2.8);
+	sun.position.set(5, 10, 7.5);
+	scene.add(new THREE.HemisphereLight(0xffffff, 0x202030, 2.4), point, sun);
 
-function watchSceneResize(container, camera, renderer, groundMirror) {
-	let resizeFrame;
-	const resizeObserver = new ResizeObserver(() => {
-		cancelAnimationFrame(resizeFrame);
-		resizeFrame = requestAnimationFrame(() => {
-			updateScreenSize(container);
-			camera.aspect = screenSize.width / screenSize.height;
-			camera.updateProjectionMatrix();
-			renderer.setPixelRatio(getPixelRatio());
-			renderer.setSize(screenSize.width, screenSize.height, false);
-			updateReflectorSize(groundMirror, renderer);
-		});
+	const floor = new Reflector(new THREE.CircleGeometry(40, 64), {
+		clipBias: 0.003, textureWidth: 512, textureHeight: 512, color: 0x889999,
 	});
+	floor.position.y = -0.1;
+	floor.rotateX(-Math.PI / 2);
+	scene.add(floor);
 
-	resizeObserver.observe(container);
-}
+	const mixer = await addModels(scene, viewport.querySelector('[data-status]'));
+	let needsRender = true;
+	controls.addEventListener('change', () => { needsRender = true; });
+	const resize = () => {
+		if (renderer.xr.isPresenting) return;
+		const { clientWidth: width, clientHeight: height } = viewport;
+		if (!width || !height) return;
+		camera.aspect = width / height;
+		camera.fov = THREE.MathUtils.clamp(42 / camera.aspect, 30, 50);
+		camera.updateProjectionMatrix();
+		const ratio = Math.min(devicePixelRatio, 1.5);
+		renderer.setPixelRatio(ratio);
+		renderer.setSize(width, height, false);
+		const size = dimension => THREE.MathUtils.clamp(Math.round(dimension * ratio / 2), 256, 1024);
+		floor.getRenderTarget().setSize(size(width), size(height));
+		needsRender = true;
+	};
+	resize();
+	new ResizeObserver(resize).observe(viewport);
 
-function initWebXR(renderer, scene, camera) {
-	const cameraGroup = new THREE.Group();
-	cameraGroup.position.set(5, 5, 25);
-
-	renderer.xr.addEventListener('sessionstart', () => {
-		scene.add(cameraGroup);
-		cameraGroup.add(camera);
+	const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	const motionButton = container.querySelector('[data-motion]');
+	let paused = motion.matches;
+	const setPaused = value => {
+		paused = value;
+		motionButton.textContent = paused ? 'Play' : 'Pause';
+		controls.enableDamping = !motion.matches;
+	};
+	setPaused(paused);
+	motion.addEventListener('change', () => setPaused(motion.matches));
+	motionButton.addEventListener('click', () => setPaused(!paused));
+	container.querySelector('[data-reset]').addEventListener('click', () => {
+		// Finish any residual orbit momentum before restoring the saved pose.
+		controls.enableDamping = false;
+		controls.update();
+		controls.reset();
+		controls.enableDamping = !motion.matches;
 	});
+	container.querySelector('[data-zoom="in"]').addEventListener('click', () => controls.dollyIn(0.8));
+	container.querySelector('[data-zoom="out"]').addEventListener('click', () => controls.dollyOut(0.8));
+	for (const button of container.querySelectorAll('[data-turn]')) {
+		button.addEventListener('click', () => controls.rotateLeft(Number(button.dataset.turn) * Math.PI / 6));
+	}
 
-	renderer.xr.addEventListener('sessionend', () => {
-		scene.remove(cameraGroup);
-		cameraGroup.remove(camera);
-	});
-}
-
-function animate(container, renderer, scene, camera, controls) {
 	const timer = new THREE.Timer();
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-	let isVisible = true;
-
-	const visibilityObserver = new IntersectionObserver(entries => {
-		isVisible = entries[0]?.isIntersecting ?? true;
-	});
-
-	visibilityObserver.observe(container);
+	let visible = true;
+	if ('IntersectionObserver' in window) {
+		new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(viewport);
+	}
 
 	renderer.setAnimationLoop(() => {
-		if ((!isVisible || document.hidden) && !renderer.xr.isPresenting) {
-			return;
-		}
-
+		if (!renderer.xr.isPresenting && (!visible || document.hidden)) return;
 		timer.update();
-		const delta = Math.min(timer.getDelta(), 0.1);
-
-		controls.update();
-
-		if (yoyoMixer && !reduceMotion.matches) {
-			yoyoMixer.update(delta);
+		if (!renderer.xr.isPresenting) {
+			controls.update();
+			if (paused && !needsRender) return;
 		}
-
+		if (!paused) mixer.update(Math.min(timer.getDelta(), 0.1));
 		renderer.render(scene, camera);
+		needsRender = false;
 	});
+
+	viewport.querySelector('.loading').hidden = true;
+	container.querySelector('.scene-controls').hidden = false;
+	enableVR(renderer, viewport, scene, camera, controls, resize);
+}
+
+async function addModels(scene, status) {
+	const manager = new THREE.LoadingManager();
+	manager.onProgress = (_, loaded, total) => {
+		status.textContent = `Loading 3D scene… ${loaded} / ${total}`;
+	};
+	const loader = new GLTFLoader(manager);
+	const [plane, robot, avatar, font] = await Promise.all([
+		loader.loadAsync('/models/vintage_toy_airplane_2/scene.gltf'),
+		loader.loadAsync('/models/baby_robot__3dcoat/scene.gltf'),
+		loader.loadAsync('/models/avaturn/yoyo_laydown.glb'),
+		new FontLoader(manager).loadAsync('/fonts/Oswald_Medium_Regular.json'),
+	]);
+
+	plane.scene.scale.setScalar(0.02);
+	robot.scene.position.set(-5, 0, 10);
+	robot.scene.scale.setScalar(0.05);
+	avatar.scene.position.set(5, 0, 5);
+	avatar.scene.rotateY(0.5);
+	avatar.scene.scale.setScalar(10);
+	const mixer = new THREE.AnimationMixer(avatar.scene);
+	for (const clip of avatar.animations) mixer.clipAction(clip).play();
+	mixer.update(0);
+
+	const label = new THREE.Mesh(
+		new TextGeometry('Nathan Muto', { font, size: 1.2, depth: 0.1 }),
+		new THREE.MeshBasicMaterial({ color: 0xffffff })
+	);
+	label.position.set(8, 0, 6);
+	scene.add(plane.scene, robot.scene, avatar.scene, label);
+	return mixer;
+}
+
+async function enableVR(renderer, viewport, scene, camera, controls, resize) {
+	if (!navigator.xr) return;
+	try {
+		if (!await navigator.xr.isSessionSupported('immersive-vr')) return;
+		const { VRButton } = await import('three/addons/webxr/VRButton.js');
+		const rig = new THREE.Group();
+		rig.position.set(5, 5, 25);
+		renderer.xr.addEventListener('sessionstart', () => {
+			controls.enabled = false;
+			scene.add(rig);
+			rig.add(camera);
+		});
+		renderer.xr.addEventListener('sessionend', () => {
+			rig.remove(camera);
+			scene.remove(rig);
+			controls.enabled = true;
+			controls.reset();
+			resize();
+		});
+		viewport.append(VRButton.createButton(renderer));
+	} catch (error) {
+		console.warn('Immersive VR is unavailable', error);
+	}
 }

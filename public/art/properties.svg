@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="top" x2="0.15" y2="1"><stop stop-color="#514e45"/><stop offset="1" stop-color="#232320"/></linearGradient>
+    <linearGradient id="edge"><stop stop-color="#35332f"/><stop offset=".48" stop-color="#6c655a"/><stop offset=".5" stop-color="#222"/><stop offset="1" stop-color="#10110d"/></linearGradient>
+    <pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse"><path d="m0 0 40 20m0-20L0 20" stroke="#e8dabe" stroke-width=".65" opacity=".48"/></pattern>
+    <g id="plot">
+      <path d="m50 180 250 125 250-125v18L300 323 50 198z" fill="url(#edge)" stroke="#a69b85"/>
+      <path d="M50 180 300 55 550 180 300 305Z" stroke="#cec4ac" fill="url(#top)"/>
+      <path d="M50 180 300 55 550 180 300 305Z" fill="url(#grid)"/>
+      <path d="m86 180 214-107 214 107-214 107Z" stroke="#d7cdb6" stroke-dasharray="5 4"/>
+      <path d="m147 196 181-91 49 24-182 91Z" fill="#ce6333" stroke="#ffaf76"/>
+      <path d="m265 233 92-46 48 24-92 46Z" fill="#262522" stroke="#f9e6c9"/>
+      <path d="m121 160 93-46 47 23-92 47Z" fill="#262522" stroke="#f9e6c9"/>
+    </g>
+  </defs>
+  <use href="#plot" y="232"/>
+  <use href="#plot" y="116"/>
+  <use href="#plot"/>
+  <g stroke="#ff975c" stroke-dasharray="3 5"><path d="M50 102v335m250-130v270m250-475v335M300 0v54"/></g>
+  <g fill="#fff0df">
+    <circle cx="50" cy="180" r="4"/><circle cx="550" cy="180" r="4"/><circle cx="300" cy="305" r="4"/><circle cx="300" cy="55" r="4"/>
+  </g>
+</svg>

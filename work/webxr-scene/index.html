@@ -1,0 +1,39 @@
+<article>
+	<header class="showpiece">
+		<div class="story">
+			<p class="label">WebXR scene &nbsp; / &nbsp; Prototype</p>
+			<h1>69.0 MB<br><em>to 2.3 MB.</em></h1>
+			<p>I cut the combined size of eleven aircraft and robot texture files by 96.6% for a 3D scene you can explore in your browser.</p>
+			<a class="button down" href="#scene">Explore in 3D</a>
+		</div>
+		<div class="show-art"><img class="robot" src="/art/blue.webp" alt="The blue robot from the interactive scene."></div>
+	</header>
+	<section class="notes" id="scene">
+		<h2>A smaller<br><em>first load.</em></h2>
+		<div>
+			<p>I kept full-resolution originals for editing and shipped WebP textures. The scene loads as you approach it and stops rendering when you scroll past. On a supported headset, you can enter VR.</p>
+			<a class="out" href="https://github.com/PeppermintBoy/muto-portofolio-three-js-v1/commit/9ccb9e6d734f2d62a09d7c0005f5a2a111b29cbd" target="_blank" rel="noopener noreferrer">View the change on GitHub</a>
+			<p class="tools">Three.js · JavaScript · glTF · WebP · WebXR</p>
+		</div>
+	</section>
+	<figure class="scene" data-scene>
+		<div class="viewport" data-viewport>
+			<canvas class="webgl" aria-label="Interactive 3D scene with an aircraft, a robot and an animated avatar" aria-describedby="scene-help"></canvas>
+			<div class="loading" role="status">
+				<img src="/art/banked.webp" alt="Vintage biplane">
+				<p data-status>Enable JavaScript to explore the scene.</p>
+			</div>
+		</div>
+		<figcaption id="scene-help">
+			<span>Drag to orbit. Use two fingers to zoom.</span>
+			<div class="scene-controls" hidden>
+				<button data-zoom="in" aria-label="Zoom in">+</button>
+				<button data-zoom="out" aria-label="Zoom out">−</button>
+				<button data-turn="-1" aria-label="Turn left">←</button>
+				<button data-turn="1" aria-label="Turn right">→</button>
+				<button data-reset>Reset</button>
+				<button data-motion>Pause</button>
+			</div>
+		</figcaption>
+	</figure>
+</article>

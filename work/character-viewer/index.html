@@ -1,0 +1,27 @@
+<article>
+	<header class="showpiece">
+		<div class="story">
+			<p class="label">3D character viewer &nbsp; / &nbsp; Prototype</p>
+			<h1>One model.<br><em>Every angle.</em></h1>
+			<p>I built a 360° character viewer for touch, mouse and keyboard. Drag sideways to turn the model, or swipe vertically to keep reading.</p>
+			<div class="turn-controls" hidden>
+				<button data-turn="-1" aria-label="Turn character left">←</button>
+				<button data-reset>Reset view</button>
+				<button data-turn="1" aria-label="Turn character right">→</button>
+			</div>
+		</div>
+		<div class="show-art portrait" data-portrait>
+			<img src="/art/clay.webp" alt="A clay rendering of my Avaturn character.">
+			<canvas hidden aria-label="Rotate the character with the left and right arrow keys" tabindex="0"></canvas>
+			<p class="label" role="status"></p>
+		</div>
+	</header>
+	<section class="notes">
+		<h2>Built for<br><em>touch.</em></h2>
+		<div>
+			<p>The original prototype lets you compare equipment on a character with a 53-bone rig. I kept horizontal movement for rotation and left vertical movement to the browser.</p>
+			<p>This study uses my Avaturn model to demonstrate the interaction. The still portrait remains available on devices without WebGL.</p>
+			<p class="tools">React · TypeScript · React Three Fiber · Blender</p>
+		</div>
+	</section>
+</article>

@@ -17,7 +17,10 @@
 					<circle cx="178" r="3.6"/>
 				</g>
 			</svg>
-			<img src="/art/signature.webp" fetchpriority="high" draggable="false" alt="A vintage copper biplane seen from the front and above.">
+			<picture>
+				<source media="(max-width: 480px)" srcset="/art/signature-mobile.webp">
+				<img src="/art/signature.webp" fetchpriority="high" draggable="false" alt="A vintage copper biplane seen from the front and above.">
+			</picture>
 			<canvas hidden aria-label="Rotatable copper biplane"></canvas>
 			<span class="flight-tip" role="status"></span>
 		</div>

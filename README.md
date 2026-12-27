@@ -16,7 +16,7 @@ Run `npm run check` to build the production site and run the Node tests. They co
 the sitemap, page metadata, internal links, project navigation, venture links
 and the published WebXR texture comparison. Use `npm run preview` to serve the
 result locally. The checks also cover the shared rotation controls, vertical
-touch scrolling and the homepage asset sizes. `npm run build` builds the
+touch scrolling, phone artwork, model sizes and avatar animation. `npm run build` builds the
 same files without running tests.
 
 ## Editing the site
@@ -48,11 +48,17 @@ together on first rotation. The model is a single mesh derived from
 The static views remain available without WebGL. The homepage uses no
 continuous render loop.
 
-`turntable.js` handles drag, keyboard and button input for both the aircraft
-and the character in `portrait.js`. `scene.js` manages the
-animated WebXR scene, including optional headset entry. Check all three pages
-in a WebGL-capable browser after changing models or controls.
+`turntable.js` handles drag, keyboard and button input for both viewers.
+Changes are combined into one draw per frame. The portrait accepts turns
+while its model and renderer download in parallel. `model-loader.js` decodes
+Meshopt geometry for both viewers and the animated WebXR scene in `scene.js`.
+The character viewer and the scene share one cached avatar.
 
-Full-resolution textures stay in `source-assets/`. The glTF files in
+When changing models or controls, check all three pages in a WebGL-capable
+browser. On a phone, swipe sideways to turn and vertically to scroll.
+Check the three airplane presets through a complete turn. The camera in
+`aircraft-renderer.js` frames each orbit using this plane's wingspan.
+
+Full-resolution models and textures stay in `source-assets/`. The glTF files in
 `public/models/` reference their optimized WebP counterparts. Keep credits
 and license links in `credits/index.html` up to date when replacing assets.

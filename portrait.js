@@ -1,12 +1,11 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { bindTurntable } from './turntable.js';
+import { modelLoader } from './model-loader.js';
 
 // This portrait only needs a frame when the camera size or the model's yaw changes.
-export async function initPortrait(container) {
-	const canvas = container.querySelector('canvas');
+export async function createPortrait(canvas, data) {
+	const { scene: model } = await modelLoader().parseAsync(data, '');
 	const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-	const { scene: model } = await new GLTFLoader().loadAsync('/models/avaturn/yoyo_laydown.glb');
+	renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 	const scene = new THREE.Scene();
 	const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 10);
 	camera.position.set(0, 1.71, 2);
@@ -18,33 +17,21 @@ export async function initPortrait(container) {
 	edge.position.set(2, 2, -4);
 	scene.add(model, key, edge, new THREE.HemisphereLight(0xfaf7f0, 0xc8b4a4, 1.35));
 
-	const start = 0.55;
-	const rotate = angle => {
-		model.rotation.y = angle;
+	let width, height;
+	return angle => {
+		if (width !== canvas.clientWidth || height !== canvas.clientHeight) {
+			width = canvas.clientWidth;
+			height = canvas.clientHeight;
+			if (!width || !height) return;
+			const half = .23 * width / height;
+			camera.left = -half;
+			camera.right = half;
+			camera.top = .23;
+			camera.bottom = -.23;
+			camera.updateProjectionMatrix();
+			renderer.setSize(width, height, false);
+		}
+		model.rotation.y = .55 + angle;
 		renderer.render(scene, camera);
 	};
-	const resize = () => {
-		const { clientWidth: width, clientHeight: height } = container;
-		if (!width || !height) return;
-		const half = .23 * width / height;
-		camera.left = -half;
-		camera.right = half;
-		camera.top = .23;
-		camera.bottom = -.23;
-		camera.updateProjectionMatrix();
-		renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-		renderer.setSize(width, height, false);
-		rotate(model.rotation.y);
-	};
-	model.rotation.y = start;
-	resize();
-	new ResizeObserver(resize).observe(container);
-
-	const controls = document.querySelector('.turn-controls');
-	const reset = () => rotate(start);
-	bindTurntable(canvas, controls.querySelectorAll('[data-turn]'), delta => rotate(model.rotation.y + delta), reset);
-	controls.querySelector('[data-reset]').addEventListener('click', reset);
-	canvas.hidden = false;
-	controls.hidden = false;
-	container.querySelector('img').hidden = true;
 }

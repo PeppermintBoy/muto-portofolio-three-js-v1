@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { modelLoader } from './model-loader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
@@ -22,6 +22,9 @@ export async function initSceneExperience(container) {
 		if (!event.ctrlKey) event.stopImmediatePropagation();
 	}, { passive: true, capture: true });
 	const controls = new OrbitControls(camera, canvas);
+	// OrbitControls disables page scrolling by default. Keep horizontal orbit
+	// and two-finger zoom available without trapping vertical swipes.
+	canvas.style.touchAction = 'pan-y';
 	controls.target.set(2, 2, 4);
 	controls.maxPolarAngle = Math.PI / 2.5;
 	controls.enablePan = false;
@@ -115,7 +118,7 @@ async function addModels(scene, status) {
 	manager.onProgress = (_, loaded, total) => {
 		status.textContent = `Loading 3D scene… ${loaded} / ${total}`;
 	};
-	const loader = new GLTFLoader(manager);
+	const loader = modelLoader(manager);
 	const [plane, robot, avatar, font] = await Promise.all([
 		loader.loadAsync('/models/vintage_toy_airplane_2/scene.gltf'),
 		loader.loadAsync('/models/baby_robot__3dcoat/scene.gltf'),

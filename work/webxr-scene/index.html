@@ -20,12 +20,15 @@
 		<div class="viewport" data-viewport>
 			<canvas class="webgl" aria-label="Interactive 3D scene with an aircraft, a robot and an animated avatar" aria-describedby="scene-help"></canvas>
 			<div class="loading" role="status">
-				<img src="/art/banked.webp" alt="Vintage biplane">
+				<picture>
+					<source media="(max-width: 480px)" srcset="/art/banked-mobile.webp">
+					<img src="/art/banked.webp" loading="lazy" fetchpriority="low" alt="Vintage biplane">
+				</picture>
 				<p data-status>Enable JavaScript to explore the scene.</p>
 			</div>
 		</div>
 		<figcaption id="scene-help">
-			<span>Drag to orbit. Use two fingers to zoom.</span>
+			<span>Drag sideways to orbit. Use two fingers to zoom.</span>
 			<div class="scene-controls" hidden>
 				<button data-zoom="in" aria-label="Zoom in">+</button>
 				<button data-zoom="out" aria-label="Zoom out">−</button>

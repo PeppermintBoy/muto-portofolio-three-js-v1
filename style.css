@@ -139,6 +139,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .bio a { text-decoration-color: color-mix(in srgb, var(--rust) 58%, transparent); }
 .aircraft { min-height: max(280px, 38.5cqw); align-self: stretch; display: flex; flex-direction: column; gap: 1.7cqw; }
 .flight { flex: 1; position: relative; display: grid; place-items: center; isolation: isolate; }
+.flight picture, .loading picture { display: contents; }
 .flight::before {
 	content: "";
 	position: absolute;
@@ -151,7 +152,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 	transform: rotate(-3deg);
 }
 .dial { position: absolute; height: 111%; width: 100%; color: #b7ac99; opacity: .8; overflow: visible; z-index: -1; }
-.dial-points { fill: var(--rust); }
+.dial-points { fill: var(--rust); transform: rotate(var(--bearing, 0rad)); }
 .flight img, .flight canvas {
 	position: absolute;
 	width: 110%;

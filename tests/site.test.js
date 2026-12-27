@@ -31,7 +31,7 @@ test('every route builds a standalone page with a canonical URL in the sitemap',
 
 test('internal links, fragment targets and assets resolve in the production build', () => {
 	for (const [path, page] of Object.entries(html)) {
-		for (const [, value] of page.matchAll(/\b(?:href|src|data-photo|data-model)="([^"]*)"/g)) {
+		for (const [, value] of page.matchAll(/\b(?:href|src|srcset|data-photo|data-model|data-portrait)="([^"]*)"/g)) {
 			const url = new URL(value, origin + path);
 			if (url.origin !== origin) continue;
 			const message = `${path} → ${value}`;
@@ -56,15 +56,54 @@ test('internal links, fragment targets and assets resolve in the production buil
 test('the homepage starts with a still and keeps the interactive plane on demand', () => {
 	const home = html['/'];
 	assert.match(home, /src="\/art\/signature\.webp"/);
-	assert.doesNotMatch(home, /(?:href|src)="[^"]*(?:\.glb|GLTFLoader|three-core|aircraft-renderer)/);
+	assert.doesNotMatch(home, /(?:href|src)="[^"]*(?:\.glb|model-loader|three-core|aircraft-renderer)/);
 	const entry = home.match(/<script type="module"[^>]+src="([^"]+)"/)[1];
 	assert.ok(gzipSync(read('dist' + entry)).length < 5 * 1024, 'Initial JS exceeds 5 KiB gzipped');
 	const model = readFileSync('dist/models/aircraft.glb');
-	assert.ok(model.length < 300 * 1024, 'Homepage model exceeds 300 KiB');
+	assert.ok(model.length < 180 * 1024, 'Homepage model exceeds 180 KiB');
 	assert.equal(model.toString('ascii', 0, 4), 'glTF');
 	const manifest = JSON.parse(model.toString('utf8', 20, 20 + model.readUInt32LE(12)));
 	assert.equal(manifest.meshes.flatMap(mesh => mesh.primitives).length, 1);
 	assert.ok(manifest.images.every(image => image.mimeType === 'image/webp' && !image.uri));
+});
+
+test('phone artwork is smaller than the full-size image on each page', () => {
+	for (const path of ['/', '/contact/', '/work/xr-cockpit/', '/work/webxr-scene/']) {
+		const page = html[path];
+		const source = page.match(/<source media="\(max-width: 480px\)" srcset="([^"]+)">\s*<img[^>]* src="([^"]+)"/);
+		assert.ok(source, path);
+		const [, mobile, large] = source;
+		const size = statSync('dist' + mobile).size;
+		assert.ok(size < statSync('dist' + large).size && size < 80 * 1024, mobile);
+	}
+});
+
+test('the shared mobile avatar retains its rig and animation with valid texture filters', () => {
+	const path = html['/work/character-viewer/'].match(/data-portrait="([^"]+)"/)[1];
+	const load = file => {
+		const bytes = readFileSync(file);
+		assert.equal(bytes.readUInt32LE(8), bytes.length);
+		return JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
+	};
+	const model = load('dist' + path);
+	const source = load('source-assets' + path);
+	assert.ok(statSync('dist' + path).size < 420 * 1024);
+	assert.equal(model.skins[0].joints.length, source.skins[0].joints.length);
+	assert.ok(model.animations[0].channels.length);
+	assert.ok(model.images.every(image => image.mimeType === 'image/webp'));
+	assert.ok(model.samplers.every(s => !s.magFilter || [9728, 9729].includes(s.magFilter)));
+});
+
+test('the WebXR scene uses compressed geometry and matching binary buffers', () => {
+	let bytes = 0;
+	for (const file of globSync('dist/models/*/scene.gltf')) {
+		const model = JSON.parse(read(file));
+		assert.ok(model.extensionsRequired.includes('EXT_meshopt_compression'), file);
+		const buffer = model.buffers[0];
+		assert.equal(statSync(join(dirname(file), buffer.uri)).size, buffer.byteLength);
+		bytes += buffer.byteLength;
+	}
+	assert.ok(bytes > 0 && bytes < 650 * 1024);
 });
 
 test('the logbook, homepage selections and circular project navigation agree', () => {

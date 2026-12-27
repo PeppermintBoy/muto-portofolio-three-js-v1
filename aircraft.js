@@ -1,8 +1,10 @@
-import { bindTurntable } from './turntable.js';
+import { bindTurntable, fetchModel, oncePerFrame } from './turntable.js';
 
 export function setupAircraft(figure) {
 	const surface = figure.querySelector('.flight');
 	const poster = surface.querySelector('img');
+	const mobile = surface.querySelector('source');
+	const mobileSignature = mobile.srcset;
 	const canvas = surface.querySelector('canvas');
 	const tip = surface.querySelector('.flight-tip');
 	const presets = figure.querySelectorAll('[data-angle]');
@@ -13,13 +15,16 @@ export function setupAircraft(figure) {
 		plan: 'A vintage copper biplane from directly above.',
 	};
 	let view = 'signature';
-	let rotation = 0;
-	let loading, draw, frame;
+	// A preset uses the poster. A drag through zero stays in 3D.
+	let rotation = null;
+	let loading, draw;
 
 	function select(name) {
 		view = name;
-		rotation = 0;
+		rotation = null;
+		surface.style.removeProperty('--bearing');
 		poster.src = '/art/' + view + '.webp';
+		mobile.srcset = view === 'signature' ? mobileSignature : poster.src;
 		poster.alt = views[view];
 		surface.dataset.view = view;
 		poster.hidden = false;
@@ -28,23 +33,26 @@ export function setupAircraft(figure) {
 		for (const button of presets) button.setAttribute('aria-pressed', button.dataset.angle === view);
 	}
 
-	function paint() {
-		frame = null;
-		if (!rotation || !draw) return;
-		canvas.hidden = false;
+	const schedule = oncePerFrame(() => {
+		if (rotation === null) return;
+		if (!draw) {
+			// Follow a first swipe on the dial even while the model downloads.
+			surface.style.setProperty('--bearing', rotation + 'rad');
+			return;
+		}
+		if (canvas.hidden) canvas.hidden = false;
 		draw(view, rotation);
 		if (!poster.hidden) {
 			poster.hidden = true;
+			surface.style.removeProperty('--bearing');
 			tip.textContent = '';
 		}
-	}
-
-	function schedule() {
-		if (draw && rotation && !frame) frame = requestAnimationFrame(paint);
-	}
+	});
+	const resize = new ResizeObserver(schedule);
 
 	function fallback() {
 		unbind();
+		resize.disconnect();
 		draw = null;
 		select(view);
 		surface.removeAttribute('tabindex');
@@ -58,14 +66,11 @@ export function setupAircraft(figure) {
 		try {
 			const [{ createAircraft }, data] = await Promise.all([
 				import('./aircraft-renderer.js'),
-				fetch(surface.dataset.model).then(response => {
-					if (!response.ok) throw new Error('Aircraft unavailable');
-					return response.arrayBuffer();
-				}),
+				fetchModel(surface.dataset.model),
 			]);
 			draw = await createAircraft(canvas, data);
 			canvas.addEventListener('webglcontextlost', fallback, { once: true });
-			new ResizeObserver(schedule).observe(surface);
+			resize.observe(surface);
 			schedule();
 		} catch (error) {
 			fallback();
@@ -74,14 +79,14 @@ export function setupAircraft(figure) {
 	}
 
 	function turn(delta) {
-		if (!rotation) {
+		if (rotation === null) {
+			rotation = 0;
 			for (const button of presets) button.setAttribute('aria-pressed', 'false');
 			tip.textContent = draw ? '' : 'Loading 3D…';
 		}
 		rotation += delta;
 		const revolution = Math.PI * 2;
 		rotation -= Math.round(rotation / revolution) * revolution;
-		if (Math.abs(rotation) < 0.0001) return select(view);
 		loading ??= prepare();
 		schedule();
 	}

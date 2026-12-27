@@ -1,9 +1,30 @@
+// Fetch in parallel with the renderer, without putting Three.js in the page entry.
+export async function fetchModel(url) {
+	const response = await fetch(url);
+	if (!response.ok) throw new Error(`Model unavailable (${response.status})`);
+	return response.arrayBuffer();
+}
+
+// Accumulate all input, but only draw the latest angle once per display frame.
+export function oncePerFrame(paint) {
+	let pending = false;
+	return () => {
+		if (pending) return;
+		pending = true;
+		requestAnimationFrame(() => {
+			pending = false;
+			paint();
+		});
+	};
+}
+
 // One revolution per horizontal swipe. Let the browser handle scrolling and pinching.
 export function bindTurntable(surface, buttons, onTurn, onReset) {
 	const events = new AbortController();
 	const listen = (el, name, fn) => el.addEventListener(name, fn, { signal: events.signal });
 	let drag;
 	listen(surface, 'pointerdown', event => {
+		if (event.pointerType === 'touch' && !event.isPrimary) drag = null;
 		if (!event.isPrimary || event.button !== 0) return;
 		surface.setPointerCapture(event.pointerId);
 		drag = {
@@ -27,7 +48,12 @@ export function bindTurntable(surface, buttons, onTurn, onReset) {
 		drag.x = event.clientX;
 		if (distance) onTurn(distance * Math.PI * 2 / drag.width);
 	});
-	listen(surface, 'lostpointercapture', () => { drag = null; });
+	const end = event => {
+		if (event.pointerId === drag?.id) drag = null;
+	};
+	listen(surface, 'pointerup', end);
+	listen(surface, 'pointercancel', end);
+	listen(surface, 'lostpointercapture', end);
 
 	const step = direction => onTurn(direction * Math.PI / 6);
 	listen(surface, 'keydown', event => {

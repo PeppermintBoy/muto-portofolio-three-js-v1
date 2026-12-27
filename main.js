@@ -1,4 +1,5 @@
 import { setupAircraft } from './aircraft.js';
+import { bindTurntable, fetchModel, oncePerFrame } from './turntable.js';
 
 // Preserve bookmarks to the sections moved out of the original one-page site.
 if (location.pathname === '/' && ['#about', '#skills', '#contact'].includes(location.hash)) {
@@ -82,12 +83,58 @@ if (scene) {
 
 const portrait = document.querySelector('[data-portrait]');
 if (portrait) {
+	const canvas = portrait.querySelector('canvas');
+	const poster = portrait.querySelector('img');
+	const status = portrait.querySelector('[role="status"]');
+	const controls = document.querySelector('.turn-controls');
+	const resetButton = controls.querySelector('[data-reset]');
+	let rotation = 0;
+	let draw;
+	const schedule = oncePerFrame(() => {
+		if (!draw) return;
+		if (canvas.hidden) canvas.hidden = false;
+		draw(rotation);
+		if (!poster.hidden) {
+			poster.hidden = true;
+			status.textContent = '';
+		}
+	});
+	const resize = new ResizeObserver(schedule);
+	function reset() {
+		rotation = 0;
+		schedule();
+	}
+	function fallback() {
+		draw = null;
+		resize.disconnect();
+		unbind();
+		resetButton.removeEventListener('click', reset);
+		portrait.removeAttribute('tabindex');
+		controls.hidden = canvas.hidden = true;
+		poster.hidden = false;
+		status.textContent = 'Still view · 3D unavailable';
+	}
+	// Keep early swipes and taps while the first frame is being prepared.
+	portrait.tabIndex = 0;
+	controls.hidden = false;
+	resetButton.addEventListener('click', reset);
+	const unbind = bindTurntable(portrait, controls.querySelectorAll('[data-turn]'), delta => {
+		rotation += delta;
+		schedule();
+	}, reset);
 	loadWhenNear(portrait, async () => {
+		status.textContent = 'Loading 3D…';
 		try {
-			const { initPortrait } = await import('./portrait.js');
-			await initPortrait(portrait);
+			const [{ createPortrait }, data] = await Promise.all([
+				import('./portrait.js'),
+				fetchModel(portrait.dataset.portrait),
+			]);
+			draw = await createPortrait(canvas, data);
+			canvas.addEventListener('webglcontextlost', fallback, { once: true });
+			resize.observe(portrait);
+			schedule();
 		} catch (error) {
-			portrait.querySelector('[role="status"]').textContent = 'Still view · 3D unavailable';
+			fallback();
 			console.warn('Using the character portrait fallback', error);
 		}
 	});
